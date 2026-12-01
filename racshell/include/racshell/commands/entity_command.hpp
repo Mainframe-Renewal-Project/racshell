@@ -130,7 +130,7 @@ namespace racshell
         }
         else
         {
-            print_operation_success(std::cout, spec.operation,
+            print_operation_success(std::cout,
                                     std::string(spec.success_label) + " " + display_entity_value + " " + spec.success_verb + " successfully.");
         }
         return 0;

@@ -226,7 +226,7 @@ int main(int argc, char *argv[])
             }
             else
             {
-                racshell::print_operation_success(std::cout, "alter", refreshing ? "RACF profiles refreshed successfully." : "RACF system options altered successfully.");
+                racshell::print_operation_success(std::cout, refreshing ? "RACF profiles refreshed successfully." : "RACF system options altered successfully.");
             }
         }
         return 0;

@@ -99,7 +99,7 @@ namespace racshell
         }
         else
         {
-            print_operation_success(std::cout, spec.operation,
+            print_operation_success(std::cout,
                                     "Owner " + owner + " keyring " + keyring + " " + spec.success_verb + " successfully.");
         }
         return 0;

@@ -212,14 +212,14 @@ namespace
         const int box_w = box_width(node);
         const int box_h = box_height(node);
         const bool unicode = racshell::color_output_enabled();
-        canvas.put(box_left, top, unicode ? "┌" : "+", tc::text);
-        canvas.put(box_left + box_w - 1, top, unicode ? "┐" : "+", tc::text);
-        canvas.put(box_left, top + box_h - 1, unicode ? "└" : "+", tc::text);
-        canvas.put(box_left + box_w - 1, top + box_h - 1, unicode ? "┘" : "+", tc::text);
+        canvas.put(box_left, top, unicode ? "┌" : "+", tc::blue);
+        canvas.put(box_left + box_w - 1, top, unicode ? "┐" : "+", tc::blue);
+        canvas.put(box_left, top + box_h - 1, unicode ? "└" : "+", tc::blue);
+        canvas.put(box_left + box_w - 1, top + box_h - 1, unicode ? "┘" : "+", tc::blue);
         for (int x = box_left + 1; x < box_left + box_w - 1; ++x)
         {
-            canvas.put(x, top, unicode ? "─" : "-", tc::text);
-            canvas.put(x, top + box_h - 1, unicode ? "─" : "-", tc::text);
+            canvas.put(x, top, unicode ? "─" : "-", tc::blue);
+            canvas.put(x, top + box_h - 1, unicode ? "─" : "-", tc::blue);
         }
         const std::vector<std::string> lines = node_lines(node);
         for (std::size_t line_index = 0; line_index < lines.size(); ++line_index)
@@ -230,9 +230,17 @@ namespace
             {
                 color = tc::red;
             }
+            else if (lines[line_index].rfind("OMVS GID=", 0) == 0)
+            {
+                color = tc::cyan;
+            }
+            else if (lines[line_index].rfind("users=", 0) == 0)
+            {
+                color = tc::yellow;
+            }
             const int row = top + 1 + static_cast<int>(line_index);
-            canvas.put(box_left, row, unicode ? "│" : "|", tc::text);
-            canvas.put(box_left + box_w - 1, row, unicode ? "│" : "|", tc::text);
+            canvas.put(box_left, row, unicode ? "│" : "|", tc::blue);
+            canvas.put(box_left + box_w - 1, row, unicode ? "│" : "|", tc::blue);
             for (std::size_t i = 0; i < glyphs.size(); ++i)
             {
                 canvas.put(box_left + 2 + static_cast<int>(i), row, glyphs[i], color);

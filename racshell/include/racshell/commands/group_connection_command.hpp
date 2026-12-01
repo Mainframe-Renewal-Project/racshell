@@ -123,8 +123,8 @@ namespace racshell
         }
         else
         {
-            print_success_prefix(std::cout);
-            std::cout << "User " << userid << " " << spec.success_message << " group " << group << " successfully.\n";
+            print_operation_success(std::cout,
+                                    "User " + userid + " " + spec.success_message + " group " + group + " successfully.");
         }
         return 0;
     }
