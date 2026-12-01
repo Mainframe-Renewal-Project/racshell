@@ -147,7 +147,7 @@ inline int run_dataset_command(
     }
     else
     {
-        print_operation_success(std::cout, spec.operation,
+        print_operation_success(std::cout,
                                 std::string(spec.success_label) + " " + dataset + " " + spec.success_verb + " successfully.");
     }
     return 0;

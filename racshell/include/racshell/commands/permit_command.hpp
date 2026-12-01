@@ -171,14 +171,8 @@ namespace racshell
         }
         else
         {
-            print_success_prefix(std::cout);
-
-            std::cout
-                << "Permit for "
-                << userid
-                << " "
-                << spec.success_verb
-                << " successfully.\n";
+            print_operation_success(std::cout,
+                                    "Permit for " + userid + " " + spec.success_verb + " successfully.");
         }
 
         return 0;

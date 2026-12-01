@@ -111,11 +111,11 @@ namespace racshell
          */
         inline constexpr std::string_view reset = "\x1b[0m";
 
-        inline constexpr std::string_view text = "\x1b[38;2;204;204;204m";
-        inline constexpr std::string_view heading = "\x1b[38;2;0;230;214m";
-        inline constexpr std::string_view value = "\x1b[38;2;255;255;255m";
-        inline constexpr std::string_view yes = "\x1b[38;2;0;209;3m";
-        inline constexpr std::string_view no = "\x1b[38;2;255;51;51m";
+        inline constexpr std::string_view text = "\x1b[37m";
+        inline constexpr std::string_view heading = "\x1b[96m";
+        inline constexpr std::string_view value = "\x1b[97m";
+        inline constexpr std::string_view yes = "\x1b[92m";
+        inline constexpr std::string_view no = "\x1b[91m";
 
         /**
          * @brief ANSI red foreground sequence.
@@ -223,12 +223,12 @@ namespace racshell
      * @brief Prints a standardized error prefix.
      * @param output Stream to write to.
      *
-     * Output format: "RACSHELL Error: " where "RACSHELL Error" is red when enabled; everything after (colon, space, and any subsequent text) is default color.
+    * Output format: "RACSHELL Error: " where "RACSHELL Error" is red when enabled.
      */
     inline void print_error_prefix(std::ostream &output)
     {
-        colorize(output, terminal_color::red) << "RACSHELL Error";
-        reset_color(output) << ": ";
+        colorize(output, terminal_color::red) << "RACSHELL Error:";
+        reset_color(output) << " ";
     }
 
     /**
@@ -239,33 +239,27 @@ namespace racshell
     inline void print_error(std::ostream &output, const std::string &message)
     {
         print_error_prefix(output);
-        output << message << "\n";
+        colorize(output, terminal_color::value) << message;
+        reset_color(output) << "\n";
     }
 
     /**
      * @brief Prints a standardized success prefix.
      * @param output Stream to write to.
      *
-     * Output format: "RACSHELL Success: " where "RACSHELL Success" is green when enabled; everything after (colon, space, and any subsequent text) is default color.
+    * Output format: "RACSHELL success: " where the prefix is green when enabled.
      */
     inline void print_success_prefix(std::ostream &output)
     {
-        colorize(output, terminal_color::green) << "RACSHELL Success";
-        reset_color(output) << ": ";
+        colorize(output, terminal_color::green) << "RACSHELL success:";
+        reset_color(output) << " ";
     }
 
-    inline void print_operation_success(std::ostream &output,
-                                        std::string_view operation,
-                                        const std::string &message)
+    inline void print_operation_success(std::ostream &output, const std::string &message)
     {
-        if (operation == "add")
-        {
-            print_colored_text(output, terminal_color::green, message) << "\n";
-            return;
-        }
-
         print_success_prefix(output);
-        output << message << "\n";
+        colorize(output, terminal_color::value) << message;
+        reset_color(output) << "\n";
     }
 
     /**
