@@ -31,7 +31,7 @@ The following commands are currently implemented in `racshell/`.
 | `revoke` | User | Revoke a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `contain` | User | Contain a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetpassword` | User | Reset RACF user password | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `resetpassphrase` | User | Reset RACF user passphrase | `--json`, `--debug`, `--all-json`, `--no-color` |
+| `resetphrase` | User | Reset RACF user passphrase | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `addgroup` | Group | Create RACF group | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `altgroup` | Group | Alter RACF group | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletegroup` | Group | Delete RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -343,13 +343,13 @@ Options:
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
 
-### resetpassphrase
+### resetphrase
 
 Reset a RACF user's passphrase.
 
 Usage:
 
-`resetpassphrase <userid> <passphrase> [options]`
+`resetphrase <userid> <passphrase> [options]`
 
 Options:
 
