@@ -223,12 +223,12 @@ namespace racshell
      * @brief Prints a standardized error prefix.
      * @param output Stream to write to.
      *
-     * Output format: "RACSHELL Error: " where "RACSHELL Error" is red when enabled; everything after (colon, space, and any subsequent text) is default color.
+    * Output format: "RACSHELL Error: " where "RACSHELL Error" is red when enabled.
      */
     inline void print_error_prefix(std::ostream &output)
     {
-        colorize(output, terminal_color::red) << "RACSHELL Error";
-        reset_color(output) << ": ";
+        colorize(output, terminal_color::red) << "RACSHELL Error:";
+        reset_color(output) << " ";
     }
 
     /**
@@ -239,33 +239,27 @@ namespace racshell
     inline void print_error(std::ostream &output, const std::string &message)
     {
         print_error_prefix(output);
-        output << message << "\n";
+        colorize(output, terminal_color::value) << message;
+        reset_color(output) << "\n";
     }
 
     /**
      * @brief Prints a standardized success prefix.
      * @param output Stream to write to.
      *
-     * Output format: "RACSHELL Success: " where "RACSHELL Success" is green when enabled; everything after (colon, space, and any subsequent text) is default color.
+    * Output format: "RACSHELL success: " where the prefix is green when enabled.
      */
     inline void print_success_prefix(std::ostream &output)
     {
-        colorize(output, terminal_color::green) << "RACSHELL Success";
-        reset_color(output) << ": ";
+        colorize(output, terminal_color::green) << "RACSHELL success:";
+        reset_color(output) << " ";
     }
 
-    inline void print_operation_success(std::ostream &output,
-                                        std::string_view operation,
-                                        const std::string &message)
+    inline void print_operation_success(std::ostream &output, const std::string &message)
     {
-        if (operation == "add")
-        {
-            print_colored_text(output, terminal_color::green, message) << "\n";
-            return;
-        }
-
         print_success_prefix(output);
-        output << message << "\n";
+        colorize(output, terminal_color::value) << message;
+        reset_color(output) << "\n";
     }
 
     /**

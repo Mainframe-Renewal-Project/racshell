@@ -68,8 +68,8 @@ target_link_libraries(contain racshell -static)
 add_executable(resetpassword "racshell/src/commands/user/resetpassword.cpp")
 target_link_libraries(resetpassword racshell -static)
 
-add_executable(resetpassphrase "racshell/src/commands/user/resetpassphrase.cpp")
-target_link_libraries(resetpassphrase racshell -static)
+add_executable(resetphrase "racshell/src/commands/user/resetphrase.cpp")
+target_link_libraries(resetphrase racshell -static)
 
 # Group commands
 add_executable(addgroup "racshell/src/commands/group/addgroup.cpp")
@@ -171,7 +171,7 @@ add_custom_target(
     revoke
     contain
     resetpassword
-    resetpassphrase
+    resetphrase
     listgroup
     searchgroups
     comparegroups

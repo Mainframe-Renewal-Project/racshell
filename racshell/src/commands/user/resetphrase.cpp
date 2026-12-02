@@ -3,7 +3,7 @@
 int main(int argc, char *argv[])
 {
 	const racshell::EntityCommandSpec spec = {
-		.command_name = "resetpassphrase",
+		.command_name = "resetphrase",
 		.operation = "alter",
 		.success_verb = "passphrase reset",
 		.admin_type = "user",
