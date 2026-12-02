@@ -27,6 +27,9 @@ namespace
 
     namespace tc = racshell::terminal_color;
 
+    constexpr std::string_view chart_blue = "\x1b[38;2;0;128;255m";
+    constexpr std::string_view chart_yellow = "\x1b[38;2;255;255;0m";
+
     constexpr int sibling_gap = 2;
 
     struct OmvsInfo
@@ -212,14 +215,14 @@ namespace
         const int box_w = box_width(node);
         const int box_h = box_height(node);
         const bool unicode = racshell::color_output_enabled();
-        canvas.put(box_left, top, unicode ? "┌" : "+", tc::blue);
-        canvas.put(box_left + box_w - 1, top, unicode ? "┐" : "+", tc::blue);
-        canvas.put(box_left, top + box_h - 1, unicode ? "└" : "+", tc::blue);
-        canvas.put(box_left + box_w - 1, top + box_h - 1, unicode ? "┘" : "+", tc::blue);
+        canvas.put(box_left, top, unicode ? "┌" : "+", chart_blue);
+        canvas.put(box_left + box_w - 1, top, unicode ? "┐" : "+", chart_blue);
+        canvas.put(box_left, top + box_h - 1, unicode ? "└" : "+", chart_blue);
+        canvas.put(box_left + box_w - 1, top + box_h - 1, unicode ? "┘" : "+", chart_blue);
         for (int x = box_left + 1; x < box_left + box_w - 1; ++x)
         {
-            canvas.put(x, top, unicode ? "─" : "-", tc::blue);
-            canvas.put(x, top + box_h - 1, unicode ? "─" : "-", tc::blue);
+            canvas.put(x, top, unicode ? "─" : "-", chart_blue);
+            canvas.put(x, top + box_h - 1, unicode ? "─" : "-", chart_blue);
         }
         const std::vector<std::string> lines = node_lines(node);
         for (std::size_t line_index = 0; line_index < lines.size(); ++line_index)
@@ -236,11 +239,11 @@ namespace
             }
             else if (lines[line_index].rfind("users=", 0) == 0)
             {
-                color = tc::yellow;
+                color = chart_yellow;
             }
             const int row = top + 1 + static_cast<int>(line_index);
-            canvas.put(box_left, row, unicode ? "│" : "|", tc::blue);
-            canvas.put(box_left + box_w - 1, row, unicode ? "│" : "|", tc::blue);
+            canvas.put(box_left, row, unicode ? "│" : "|", chart_blue);
+            canvas.put(box_left + box_w - 1, row, unicode ? "│" : "|", chart_blue);
             for (std::size_t i = 0; i < glyphs.size(); ++i)
             {
                 canvas.put(box_left + 2 + static_cast<int>(i), row, glyphs[i], color);

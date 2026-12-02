@@ -111,11 +111,11 @@ namespace racshell
          */
         inline constexpr std::string_view reset = "\x1b[0m";
 
-        inline constexpr std::string_view text = "\x1b[90m";
-        inline constexpr std::string_view heading = "\x1b[96m";
-        inline constexpr std::string_view value = "\x1b[97m";
-        inline constexpr std::string_view yes = "\x1b[92m";
-        inline constexpr std::string_view no = "\x1b[91m";
+        inline constexpr std::string_view text = "\x1b[38;2;204;204;204m";
+        inline constexpr std::string_view heading = "\x1b[38;2;0;230;214m";
+        inline constexpr std::string_view value = "\x1b[38;2;255;255;255m";
+        inline constexpr std::string_view yes = "\x1b[38;2;0;209;3m";
+        inline constexpr std::string_view no = "\x1b[38;2;255;51;51m";
 
         /**
          * @brief ANSI red foreground sequence.
@@ -130,17 +130,17 @@ namespace racshell
         /**
          * @brief ANSI yellow foreground sequence.
          */
-        inline constexpr std::string_view yellow = "\x1b[93m";
+        inline constexpr std::string_view yellow = text;
 
         /**
          * @brief ANSI blue foreground sequence.
          */
-        inline constexpr std::string_view blue = "\x1b[94m";
+        inline constexpr std::string_view blue = value;
 
         /**
          * @brief ANSI magenta foreground sequence.
          */
-        inline constexpr std::string_view magenta = "\x1b[95m";
+        inline constexpr std::string_view magenta = text;
 
         /**
          * @brief ANSI cyan foreground sequence.
