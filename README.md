@@ -20,28 +20,28 @@ The following commands are currently implemented in `racshell/`.
 
 | Command | Category | Purpose | Key Options |
 | --- | --- | --- | --- |
-| `adduser` | User | Create RACF user | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altuser` | User | Alter RACF user | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `adduser` | User | Create RACF user | `--traits`, `--name`, `--omvs-uid`, `--omvs-home-dir`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--omvs-uid`, `--omvs-home-dir`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteuser` | User | Delete RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchusers` | User | Search RACF users | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `compareusers` | User | Compare two RACF users | `--json`, `--all-json`, `--debug`, `--no-color` |
+| `compareusers` | User | Compare two RACF users | `--groups`, `--security`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `resume` | User | Resume a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `revoke` | User | Revoke a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `contain` | User | Contain a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetpassword` | User | Reset RACF user password | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetphrase` | User | Reset RACF user passphrase | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `addgroup` | Group | Create RACF group | `--traits`, `--superior-group`, `--owner`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altgroup` | Group | Alter RACF group | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altgroup` | Group | Alter RACF group | `--traits`, `--superior-group`, `--owner`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletegroup` | Group | Delete RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `connect` | Group | Connect user to RACF group | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `connect` | Group | Connect user to RACF group | `--traits`, `--owner`, `--special`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `remove` | Group | Remove user from RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listgroup` | Group | Display RACF group details | `--users`, `--omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchgroups` | Group | Search RACF groups | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `comparegroups` | Group | Compare two RACF groups | `--users`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `groupchart` | Group | Draw the group hierarchy as an org chart | `--levels`, `--width`, `--vertical`, `--omvs`, `--users`, `--json`, `--debug`, `--no-color` |
 | `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altdataset` | Dataset | Alter RACF dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altdataset` | Dataset | Alter RACF dataset profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletedataset` | Dataset | Delete RACF dataset profile | `--generic`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listdataset` | Dataset | Display RACF dataset profile details | `--generic`, `--csdata`, `--dfp`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchdatasets` | Dataset | Search RACF dataset profiles | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -50,9 +50,9 @@ The following commands are currently implemented in `racshell/`.
 | `deleteresource` | Resource | Delete RACF resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--cdtinfo`, `--cfdef`, `--dlfdata`, `--eim`, `--kerb`, `--icsf`, `--ictx`, `--idtparms`, `--jes`, `--mfpolicy`, `--proxy`, `--session`, `--sigver`, `--ssignon`, `--stdata`, `--svfmr`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchresource` | Resource | Search RACF resource profiles by class | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `permitdataset` | Permit | Grant access to dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `permitdataset` | Permit | Grant access to dataset profile | `--generic`, `--volume`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `permitresource` | Permit | Grant access to resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `deletepermitdataset` | Permit | Revoke access to dataset profile | `--generic`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `deletepermitdataset` | Permit | Revoke access to dataset profile | `--generic`, `--volume`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletepermitresource` | Permit | Revoke access to resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `addkeyring` | Keyring | Create a RACF keyring | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletekeyring` | Keyring | Delete a RACF keyring | `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -61,6 +61,7 @@ The following commands are currently implemented in `racshell/`.
 | `rrsflist` | RRSF | Display RRSF configuration and nodes (read-only) | `--nodes`, `--settings`, `--json`, `--debug`, `--all-json`, `--no-color` |
 
 All commands accept `-n`, `--no-color`, or `--no-colour` to disable colored output.
+All commands also provide `-h, --help` and `-v, --version`.
 
 ## System Options
 
@@ -194,6 +195,10 @@ Usage:
 Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:name='John Doe' omvs:uid=24`
+- `--name <name>` full name of the user
+- `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
+- `--omvs-home-dir <directory>` z/OS Unix home directory for the user
+- `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
@@ -210,6 +215,11 @@ Usage:
 Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:name='LEONARD CARCARAMO' base:special=true`
+- `--name <name>` full name of the user
+- `-s, --special <true|false>` set the user SPECIAL attribute
+- `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
+- `--omvs-home-dir <directory>` z/OS Unix home directory for the user
+- `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
@@ -278,6 +288,13 @@ Usage:
 
 Options:
 
+- `-g, --groups` compare connected groups
+- `-s, --security` compare security data
+- `-t, --tso` compare TSO segment
+- `-k, --kerberos` compare Kerberos segment
+- `-c, --cics` compare CICS segment
+- `-o, --omvs` compare OMVS segment
+- `-x, --csdata` compare CSDATA segment
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output differences as JSON
@@ -395,6 +412,10 @@ Usage:
 Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:owner=SYS1 omvs:gid=1234567`
+- `-s, --superior-group <group>` superior group for the group
+- `-o, --owner <userid>` owner of the group
+- `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the group
+- `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the group
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
@@ -545,7 +566,7 @@ Options:
 
 ### altdataset
 
-Create a RACF dataset profile.
+Alter a RACF dataset profile.
 
 Usage:
 
@@ -553,8 +574,7 @@ Usage:
 
 Options:
 
-- `-t, --traits` traits to set (repeatable), e.g. `base:universal_access=None base:owner=eswift`
-- `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
+- `-t, --traits` traits to alter (repeatable), e.g. `base:universal_access=None base:owner=eswift`
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
