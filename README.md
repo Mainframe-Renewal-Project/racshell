@@ -60,7 +60,7 @@ The following commands are currently implemented in `racshell/`.
 | `racfctl` | System | Display or alter RACF system options (SETROPTS) | `list`, `modify`, `refresh`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `rrsflist` | RRSF | Display RRSF configuration and nodes (read-only) | `--nodes`, `--settings`, `--json`, `--debug`, `--all-json`, `--no-color` |
 
-All commands accept `-n`, `--no-color`, or `--no-colour` to disable colored output.
+All commands accept `-n`, `--no-color`, or `--no-colour` to disable coloured output.
 All commands also provide `-h, --help` and `-v, --version`.
 
 ## System Options
@@ -77,7 +77,7 @@ Usage:
 
 `racfctl refresh <class> [--generic] [options]`
 
-`list` displays system settings in grouped, colored sections. Class lists are hidden by default. `modify` requires at least one system option flag or positional `key=value` trait and performs an alter request. Flags and positional traits can be combined, but the same trait cannot be supplied in both forms. Positional values are parsed as booleans, integers, or strings; flags preserve the data types expected by SEAR.
+`list` displays system settings in grouped, coloured sections. Class lists are hidden by default. `modify` requires at least one system option flag or positional `key=value` trait and performs an alter request. Flags and positional traits can be combined, but the same trait cannot be supplied in both forms. Positional values are parsed as booleans, integers, or strings; flags preserve the data types expected by SEAR.
 
 List detail flags (`list` only, can be combined):
 
@@ -124,7 +124,7 @@ Quote space-separated class names when specifying multiple classes, for example 
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output the extracted profile or operation status as JSON
 - `-a, --all-json` output full raw SEAR JSON response; failed requests still return a nonzero exit status
@@ -164,7 +164,7 @@ Options:
 
 - `-N, --nodes` display full node details
 - `-s, --settings` display notification destinations and output settings
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output the selected configuration details as JSON
 - `-a, --all-json` output the unfiltered raw SEAR JSON response; failed requests still return a nonzero exit status
@@ -202,7 +202,7 @@ Options:
 - `--shell <path>` z/OS Unix default shell for the user
 - `--installation-data <text>` installation data for the user (maximum 255 characters)
 - `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -226,7 +226,7 @@ Options:
 - `--shell <path>` z/OS Unix default shell for the user
 - `--installation-data <text>` installation data for the user (maximum 255 characters)
 - `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -241,7 +241,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -263,7 +263,7 @@ Options:
 - `-o, --omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
 - `-a, --all-segments` list all profile segments
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `--all-json` output full raw SEAR JSON response
@@ -279,7 +279,7 @@ Usage:
 Options:
 
 - `-f, --filter` filter users by userid pattern (optional), e.g. `IBM`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -301,7 +301,7 @@ Options:
 - `-c, --cics` compare CICS segment
 - `-o, --omvs` compare OMVS segment
 - `-x, --csdata` compare CSDATA segment
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output differences as JSON
 - `-a, --all-json` output full raw SEAR JSON responses
@@ -316,7 +316,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -331,7 +331,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -346,7 +346,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -361,7 +361,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -376,7 +376,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -403,7 +403,7 @@ Options:
 - `--installation-data <text>` installation data for the new group (maximum 255 characters)
 - `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the new group
 - `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the new group
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -424,7 +424,7 @@ Options:
 - `--installation-data <text>` installation data for the group (maximum 255 characters)
 - `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the group
 - `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the group
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -439,7 +439,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -458,7 +458,7 @@ Options:
 - `-o, --omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
 - `-a, --all-segments` list all profile segments
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `--all-json` output full raw SEAR JSON response
@@ -474,7 +474,7 @@ Usage:
 Options:
 
 - `-f, --filter` filter groups by name pattern (optional), e.g. `SYS`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -492,7 +492,7 @@ Options:
 - `-u, --users` compare connected users
 - `-o, --omvs` compare OMVS segment
 - `-x, --csdata` compare CSDATA segment
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output differences as JSON
 - `-a, --all-json` output full raw SEAR JSON responses
@@ -512,7 +512,7 @@ Options:
 - `-v, --vertical` stack subgroups vertically
 - `-o, --omvs` show OMVS segment presence and GID for each group
 - `-u, --users` show connected user count for each group, capped at `100+`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 
@@ -531,7 +531,7 @@ Options:
 - `-t, --traits` connection traits to set (repeatable), e.g. `base:special=true`
 - `-o, --owner <userid>` set the owner of the group connection
 - `-s, --special` grant group-special authority to the user
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -546,7 +546,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -568,7 +568,7 @@ Options:
 - `-t, --traits` traits to set (repeatable), e.g. `base:universal_access=None base:owner=eswift`
 - `--installation-data <text>` installation data for the dataset profile (maximum 255 characters)
 - `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -585,7 +585,7 @@ Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:universal_access=None base:owner=eswift`
 - `--installation-data <text>` installation data for the dataset profile (maximum 255 characters)
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -601,7 +601,7 @@ Usage:
 Options:
 
 - `-g, --generic` treat the dataset name as a generic profile
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -622,7 +622,7 @@ Options:
 - `--tme` list TME segment
 - `-l, --access` list access control list
 - `-a, --all-segments` list all profile segments
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `--all-json` output full raw SEAR JSON response
@@ -638,7 +638,7 @@ Usage:
 Options:
 
 - `-f, --filter` filter dataset profiles by name pattern (optional), e.g. `LEONARD`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -659,7 +659,7 @@ Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:owner=SECADM base:universal_access=None`
 - `--installation-data <text>` installation data for the resource profile (maximum 255 characters)
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -676,7 +676,7 @@ Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:owner=SECADM base:universal_access=None`
 - `--installation-data <text>` installation data for the resource profile (maximum 255 characters)
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -691,7 +691,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -726,7 +726,7 @@ Options:
 - `--tme` list TME segment
 - `-l, --access` list access control list
 - `-a, --all-segments` list all profile segments
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `--all-json` output full raw SEAR JSON response
@@ -742,7 +742,7 @@ Usage:
 Options:
 
 - `-f, --filter` filter resource profiles by name pattern (optional), e.g. `IRR`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -764,7 +764,7 @@ Options:
 - `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
 - `--volume` volume name for the dataset
 - `-t, --traits` permit traits (repeatable), e.g. `base:access=READ`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -780,7 +780,7 @@ Usage:
 Options:
 
 - `-t, --traits` permit traits (repeatable), e.g. `base:access=READ`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -797,7 +797,7 @@ Options:
 
 - `-g, --generic` treat the dataset name as a generic profile
 - `--volume` volume name for the dataset
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -812,7 +812,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
