@@ -20,8 +20,8 @@ The following commands are currently implemented in `racshell/`.
 
 | Command | Category | Purpose | Key Options |
 | --- | --- | --- | --- |
-| `adduser` | User | Create RACF user | `--traits`, `--name`, `--omvs-uid`, `--omvs-home-dir`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--omvs-uid`, `--omvs-home-dir`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `adduser` | User | Create RACF user | `--traits`, `--name`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteuser` | User | Delete RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchusers` | User | Search RACF users | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -198,6 +198,7 @@ Options:
 - `--name <name>` full name of the user
 - `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
 - `--omvs-home-dir <directory>` z/OS Unix home directory for the user
+- `--shell <path>` z/OS Unix default shell for the user
 - `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
@@ -219,6 +220,7 @@ Options:
 - `-s, --special <true|false>` set the user SPECIAL attribute
 - `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
 - `--omvs-home-dir <directory>` z/OS Unix home directory for the user
+- `--shell <path>` z/OS Unix default shell for the user
 - `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response

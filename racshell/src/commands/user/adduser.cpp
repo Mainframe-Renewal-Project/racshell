@@ -6,6 +6,7 @@ int main(int argc, char *argv[])
         {"-n", "--name",           "base:name",           "full name of the user"},
         {"-o", "--omvs-uid",       "omvs:uid",            "z/OS Unix user ID (UID) for the user"},
         {"-d", "--omvs-home-dir",  "omvs:home_directory", "z/OS Unix home directory for the user"},
+        {"", "--shell", "omvs:default_shell", "z/OS Unix default shell for the user"},
         {"-G", "--omvs-auto-uid",  "omvs:auto_uid",       "automatically assign a z/OS Unix UID to the user", true},
     };
 
