@@ -20,8 +20,8 @@ The following commands are currently implemented in `racshell/`.
 
 | Command | Category | Purpose | Key Options |
 | --- | --- | --- | --- |
-| `adduser` | User | Create RACF user | `--traits`, `--name`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `adduser` | User | Create RACF user | `--traits`, `--name`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteuser` | User | Delete RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchusers` | User | Search RACF users | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -31,8 +31,8 @@ The following commands are currently implemented in `racshell/`.
 | `contain` | User | Contain a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetpassword` | User | Reset RACF user password | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetphrase` | User | Reset RACF user passphrase | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `addgroup` | Group | Create RACF group | `--traits`, `--superior-group`, `--owner`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altgroup` | Group | Alter RACF group | `--traits`, `--superior-group`, `--owner`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `addgroup` | Group | Create RACF group | `--traits`, `--superior-group`, `--owner`, `--installation-data`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altgroup` | Group | Alter RACF group | `--traits`, `--superior-group`, `--owner`, `--installation-data`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletegroup` | Group | Delete RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `connect` | Group | Connect user to RACF group | `--traits`, `--owner`, `--special`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `remove` | Group | Remove user from RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -40,13 +40,13 @@ The following commands are currently implemented in `racshell/`.
 | `searchgroups` | Group | Search RACF groups | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `comparegroups` | Group | Compare two RACF groups | `--users`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `groupchart` | Group | Draw the group hierarchy as an org chart | `--levels`, `--width`, `--vertical`, `--omvs`, `--users`, `--json`, `--debug`, `--no-color` |
-| `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altdataset` | Dataset | Alter RACF dataset profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--installation-data`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altdataset` | Dataset | Alter RACF dataset profile | `--traits`, `--installation-data`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletedataset` | Dataset | Delete RACF dataset profile | `--generic`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listdataset` | Dataset | Display RACF dataset profile details | `--generic`, `--csdata`, `--dfp`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchdatasets` | Dataset | Search RACF dataset profiles | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `addresource` | Resource | Create RACF resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altresource` | Resource | Alter RACF resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `addresource` | Resource | Create RACF resource profile | `--traits`, `--installation-data`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altresource` | Resource | Alter RACF resource profile | `--traits`, `--installation-data`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteresource` | Resource | Delete RACF resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--cdtinfo`, `--cfdef`, `--dlfdata`, `--eim`, `--kerb`, `--icsf`, `--ictx`, `--idtparms`, `--jes`, `--mfpolicy`, `--proxy`, `--session`, `--sigver`, `--ssignon`, `--stdata`, `--svfmr`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchresource` | Resource | Search RACF resource profiles by class | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -199,6 +199,7 @@ Options:
 - `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
 - `--omvs-home-dir <directory>` z/OS Unix home directory for the user
 - `--shell <path>` z/OS Unix default shell for the user
+- `--installation-data <text>` installation data for the user (maximum 255 characters)
 - `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
@@ -221,6 +222,7 @@ Options:
 - `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
 - `--omvs-home-dir <directory>` z/OS Unix home directory for the user
 - `--shell <path>` z/OS Unix default shell for the user
+- `--installation-data <text>` installation data for the user (maximum 255 characters)
 - `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
@@ -396,6 +398,7 @@ Options:
 - `-t, --traits` traits to set (repeatable), e.g. `base:owner=SYS1 base:superior_group=SYS1`
 - `-s, --superior-group <group>` superior group for the new group
 - `-o, --owner <userid>` owner of the new group
+- `--installation-data <text>` installation data for the new group (maximum 255 characters)
 - `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the new group
 - `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the new group
 - `-n, --no-color` disable colored output
@@ -416,6 +419,7 @@ Options:
 - `-t, --traits` traits to alter (repeatable), e.g. `base:owner=SYS1 omvs:gid=1234567`
 - `-s, --superior-group <group>` superior group for the group
 - `-o, --owner <userid>` owner of the group
+- `--installation-data <text>` installation data for the group (maximum 255 characters)
 - `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the group
 - `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the group
 - `-n, --no-color` disable colored output
@@ -560,6 +564,7 @@ Usage:
 Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:universal_access=None base:owner=eswift`
+- `--installation-data <text>` installation data for the dataset profile (maximum 255 characters)
 - `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
@@ -577,6 +582,7 @@ Usage:
 Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:universal_access=None base:owner=eswift`
+- `--installation-data <text>` installation data for the dataset profile (maximum 255 characters)
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
@@ -650,6 +656,7 @@ Usage:
 Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:owner=SECADM base:universal_access=None`
+- `--installation-data <text>` installation data for the resource profile (maximum 255 characters)
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
@@ -666,6 +673,7 @@ Usage:
 Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:owner=SECADM base:universal_access=None`
+- `--installation-data <text>` installation data for the resource profile (maximum 255 characters)
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON

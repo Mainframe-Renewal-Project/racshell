@@ -103,6 +103,12 @@ namespace racshell
             spec.apply_extra_args(program, request);
         }
 
+        const auto traits = request.find("traits");
+        if (traits != request.end() && !validate_installation_data(*traits))
+        {
+            return 1;
+        }
+
         const std::string request_json = request.dump();
         sear_result_t *result = sear(request_json.c_str(), request_json.length(), debug);
 

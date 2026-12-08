@@ -542,6 +542,24 @@ namespace racshell
         return true;
     }
 
+    inline bool validate_installation_data(const nlohmann::json &traits)
+    {
+        if (!traits.is_object())
+        {
+            return true;
+        }
+
+        const auto installation_data = traits.find("base:installation_data");
+        if (installation_data != traits.end() && installation_data->is_string() &&
+            installation_data->get<std::string>().length() > 255)
+        {
+            print_error(std::cerr, "installation data must not exceed 255 characters");
+            return false;
+        }
+
+        return true;
+    }
+
     /**
      * @brief Safely extracts a string property from a JSON object.
      * @param obj Source JSON object.
