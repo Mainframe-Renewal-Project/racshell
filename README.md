@@ -497,6 +497,8 @@ Usage:
 Options:
 
 - `-t, --traits` connection traits to set (repeatable), e.g. `base:special=true`
+- `-o, --owner <userid>` set the owner of the group connection
+- `-s, --special` grant group-special authority to the user
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON

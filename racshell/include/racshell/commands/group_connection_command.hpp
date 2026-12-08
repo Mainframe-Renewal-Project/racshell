@@ -3,6 +3,7 @@
 #include <argparse.hpp>
 #include <nlohmann/json.hpp>
 
+#include <functional>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -22,6 +23,8 @@ namespace racshell
         const char *success_message; // e.g. "connected to" or "removed from"
         bool with_traits;
         const char *traits_help;     // ignored when with_traits is false
+        std::function<void(argparse::ArgumentParser &)> setup_extra_args = nullptr;
+        std::function<void(argparse::ArgumentParser &, nlohmann::json &)> apply_extra_args = nullptr;
     };
 
     inline int run_group_connection_command(int argc, char *argv[], const GroupConnectionCommandSpec &spec)
@@ -39,6 +42,11 @@ namespace racshell
             program.add_argument("-t", "--traits")
                 .help(spec.traits_help)
                 .nargs(argparse::nargs_pattern::any);
+        }
+
+        if (spec.setup_extra_args)
+        {
+            spec.setup_extra_args(program);
         }
 
         add_no_color_argument(program);
@@ -94,6 +102,11 @@ namespace racshell
                 return 1;
             }
             request["traits"] = traits;
+        }
+
+        if (spec.apply_extra_args)
+        {
+            spec.apply_extra_args(program, request);
         }
 
         const std::string request_json = request.dump();
