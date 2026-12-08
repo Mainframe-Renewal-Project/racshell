@@ -40,8 +40,8 @@ The following commands are currently implemented in `racshell/`.
 | `searchgroups` | Group | Search RACF groups | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `comparegroups` | Group | Compare two RACF groups | `--users`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `groupchart` | Group | Draw the group hierarchy as an org chart | `--levels`, `--width`, `--vertical`, `--omvs`, `--users`, `--json`, `--debug`, `--no-color` |
-| `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--installation-data`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altdataset` | Dataset | Alter RACF dataset profile | `--traits`, `--installation-data`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--installation-data`, `--dataset-model`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altdataset` | Dataset | Alter RACF dataset profile | `--traits`, `--installation-data`, `--dataset-model`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletedataset` | Dataset | Delete RACF dataset profile | `--generic`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listdataset` | Dataset | Display RACF dataset profile details | `--generic`, `--csdata`, `--dfp`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchdatasets` | Dataset | Search RACF dataset profiles | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -592,6 +592,7 @@ Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:universal_access=None base:owner=eswift`
 - `--installation-data <text>` installation data for the dataset profile (maximum 255 characters)
+- `--dataset-model` mark the dataset profile as a model profile
 - `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
@@ -610,6 +611,7 @@ Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:universal_access=None base:owner=eswift`
 - `--installation-data <text>` installation data for the dataset profile (maximum 255 characters)
+- `--dataset-model` mark the dataset profile as a model profile
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
