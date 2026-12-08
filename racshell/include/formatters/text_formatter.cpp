@@ -35,7 +35,9 @@ namespace
 
     void append_boolean(std::stringstream &ss, bool value)
     {
-        const char *text = value && racshell::color_output_enabled() ? u8"YES \u2713" : value ? "YES" : "NO";
+        const char *text = value && racshell::color_output_enabled()
+                       ? reinterpret_cast<const char *>(u8"YES \u2713")
+                       : value ? "YES" : "NO";
         racshell::print_colored_text(ss,
                                      value ? racshell::terminal_color::yes : racshell::terminal_color::no,
                                      text);
