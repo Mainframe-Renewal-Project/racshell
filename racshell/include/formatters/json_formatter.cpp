@@ -152,6 +152,21 @@ std::string JsonFormatter::format(const ResourceData &resource)
     output["universal_access"] = resource.uacc;
 
     add_if_present(output, resource.csdata, "csdata");
+
+    if (resource.all_segments)
+    {
+        for (const auto &segment : resource.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+
+            output[segment.key()] = segment.value();
+        }
+    }
+
     add_access_list_to_json(output, resource.access_list);
 
     return output.dump(2);

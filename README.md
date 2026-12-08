@@ -49,7 +49,7 @@ The following commands are currently implemented in `racshell/`.
 | `addresource` | Resource | Create RACF resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `altresource` | Resource | Alter RACF resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteresource` | Resource | Delete RACF resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--access`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchresource` | Resource | Search RACF resource profiles by class | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `permitdataset` | Permit | Grant access to dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `permitresource` | Permit | Grant access to resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -668,10 +668,11 @@ Options:
 
 - `-x, --csdata` list CSDATA segment
 - `-l, --access` list access control list
+- `-a, --all-segments` list all profile segments
 - `-n, --no-color` disable colored output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
-- `-a, --all-json` output full raw SEAR JSON response
+- `--all-json` output full raw SEAR JSON response
 
 ### searchresource
 

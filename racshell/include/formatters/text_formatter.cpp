@@ -596,6 +596,24 @@ std::string TextFormatter::format(const ResourceData &resource)
 
     append_csdata(ss, resource.csdata);
 
+    if (resource.all_segments)
+    {
+        for (const auto &segment : resource.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+
+            std::string heading = segment.key();
+            std::transform(heading.begin(), heading.end(), heading.begin(), [](unsigned char character)
+                           { return static_cast<char>(std::toupper(character)); });
+            append_segment_heading(ss, heading);
+            append_tree_json(ss, segment.value());
+        }
+    }
+
     append_access_list(ss, resource.access_list);
 
     return ss.str();

@@ -22,10 +22,15 @@ int main(int argc, char *argv[])
     // Optional parameters for data not displayed by default
     racshell::add_toggle_argument(program, "-x", "--csdata", "list CSDATA segment");
     racshell::add_toggle_argument(program, "-l", "--access", "list access control list");
+    racshell::add_toggle_argument(program, "-a", "--all-segments", "list all profile segments");
     racshell::add_no_color_argument(program);
     racshell::add_toggle_argument(program, "-d", "--debug", "debug sear request and response");
     racshell::add_toggle_argument(program, "-j", "--json", "output as JSON");
-    racshell::add_toggle_argument(program, "-a", "--all-json", "output full raw SEAR JSON response");
+    program.add_argument("--all-json")
+        .help("output full raw SEAR JSON response")
+        .default_value(false)
+        .implicit_value(true)
+        .nargs(0);
 
     try
     {
@@ -60,7 +65,8 @@ int main(int argc, char *argv[])
     const bool debug = program.get<bool>("debug");
     const bool json_output = program.get<bool>("json");
     const bool all_json = program.get<bool>("all-json");
-    const bool csdata = program.get<bool>("csdata");
+    const bool all_segments = program.get<bool>("all-segments");
+    const bool csdata = all_segments || program.get<bool>("csdata");
     const bool access = program.get<bool>("access");
 
     nlohmann::json request = {
@@ -88,6 +94,7 @@ int main(int argc, char *argv[])
     ResourceData resource_data;
     resource_data.resource = display_resource;
     resource_data.resource_class = display_resource_class;
+    resource_data.all_segments = all_segments;
     resource_data.base = sear_info.base;
     resource_data.profile = sear_info.profile;
     racshell::assign_string(sear_info.base, "base:owner", resource_data.owner);
