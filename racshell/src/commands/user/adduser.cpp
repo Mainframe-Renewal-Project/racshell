@@ -4,11 +4,15 @@ int main(int argc, char *argv[])
 {
     const std::vector<racshell::TraitArg> trait_args = {
         {"-n", "--name",           "base:name",           "full name of the user"},
+        {"-g", "--default-group", "base:default_group", "default RACF group for the user"},
         {"", "--owner", "base:owner", "owner of the user"},
         {"-o", "--omvs-uid",       "omvs:uid",            "z/OS Unix user ID (UID) for the user"},
         {"-d", "--omvs-home-dir",  "omvs:home_directory", "z/OS Unix home directory for the user"},
         {"", "--shell", "omvs:default_shell", "z/OS Unix default shell for the user"},
         {"", "--installation-data", "base:installation_data", "installation data for the user"},
+        {"", "--account-number", "tso:account_number", "TSO account number for the user"},
+        {"", "--default-command", "tso:logon_command", "default TSO command for the user"},
+        {"", "--logon-procedure", "tso:logon_procedure", "TSO logon procedure for the user"},
         {"-G", "--omvs-auto-uid",  "omvs:auto_uid",       "automatically assign a z/OS Unix UID to the user", true},
     };
 

@@ -20,8 +20,8 @@ The following commands are currently implemented in `racshell/`.
 
 | Command | Category | Purpose | Key Options |
 | --- | --- | --- | --- |
-| `adduser` | User | Create RACF user | `--traits`, `--name`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `adduser` | User | Create RACF user | `--traits`, `--name`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteuser` | User | Delete RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchusers` | User | Search RACF users | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -196,11 +196,15 @@ Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:name='John Doe' omvs:uid=24`
 - `--name <name>` full name of the user
+- `-g, --default-group <group>` default RACF group for the user
 - `--owner <userid>` owner of the user
 - `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
 - `--omvs-home-dir <directory>` z/OS Unix home directory for the user
 - `--shell <path>` z/OS Unix default shell for the user
 - `--installation-data <text>` installation data for the user (maximum 255 characters)
+- `--account-number <value>` TSO account number for the user
+- `--default-command <command>` default TSO command for the user
+- `--logon-procedure <procedure>` TSO logon procedure for the user
 - `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
@@ -220,11 +224,15 @@ Options:
 - `-t, --traits` traits to alter (repeatable), e.g. `base:name='LEONARD CARCARAMO' base:special=true`
 - `--name <name>` full name of the user
 - `-s, --special <true|false>` set the user SPECIAL attribute
+- `-g, --default-group <group>` default RACF group for the user
 - `--owner <userid>` owner of the user
 - `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
 - `--omvs-home-dir <directory>` z/OS Unix home directory for the user
 - `--shell <path>` z/OS Unix default shell for the user
 - `--installation-data <text>` installation data for the user (maximum 255 characters)
+- `--account-number <value>` TSO account number for the user
+- `--default-command <command>` default TSO command for the user
+- `--logon-procedure <procedure>` TSO logon procedure for the user
 - `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
