@@ -5,6 +5,9 @@ int main(int argc, char *argv[])
     const std::vector<racshell::TraitArg> trait_args = {
         {"-n", "--name",           "base:name",           "full name of the user"},
         {"-s", "--special",        "base:special",        "special user flag, e.g. true or false"},
+        {"", "--read-only-auditor", "base:read_only_auditor", "grant the user READONLY attribute", true},
+        {"", "--auditor", "base:auditor", "grant the user AUDITOR attribute", true},
+        {"", "--restricted", "base:restrict_global_access_checking", "restrict global access checking for the user", true},
         {"-g", "--default-group", "base:default_group", "default RACF group for the user"},
         {"", "--owner", "base:owner", "owner of the user"},
         {"-o", "--omvs-uid",       "omvs:uid",            "z/OS Unix user ID (UID) for the user"},

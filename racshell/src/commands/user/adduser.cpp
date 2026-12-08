@@ -4,6 +4,10 @@ int main(int argc, char *argv[])
 {
     const std::vector<racshell::TraitArg> trait_args = {
         {"-n", "--name",           "base:name",           "full name of the user"},
+        {"", "--special", "base:special", "grant the user SPECIAL attribute", true},
+        {"", "--read-only-auditor", "base:read_only_auditor", "grant the user READONLY attribute", true},
+        {"", "--auditor", "base:auditor", "grant the user AUDITOR attribute", true},
+        {"", "--restricted", "base:restrict_global_access_checking", "restrict global access checking for the user", true},
         {"-g", "--default-group", "base:default_group", "default RACF group for the user"},
         {"", "--owner", "base:owner", "owner of the user"},
         {"-o", "--omvs-uid",       "omvs:uid",            "z/OS Unix user ID (UID) for the user"},
@@ -13,6 +17,8 @@ int main(int argc, char *argv[])
         {"", "--account-number", "tso:account_number", "TSO account number for the user"},
         {"", "--default-command", "tso:logon_command", "default TSO command for the user"},
         {"", "--logon-procedure", "tso:logon_procedure", "TSO logon procedure for the user"},
+        {"", "--password", "base:password", "password for the user"},
+        {"", "--phrase", "base:passphrase", "passphrase for the user"},
         {"-G", "--omvs-auto-uid",  "omvs:auto_uid",       "automatically assign a z/OS Unix UID to the user", true},
     };
 
@@ -60,6 +66,11 @@ int main(int argc, char *argv[])
             if (const auto logon_procedure = program.present<std::string>("logon-procedure"); logon_procedure && logon_procedure->length() > 8)
             {
                 error_message = "TSO logon procedure must not exceed 8 characters";
+                return false;
+            }
+            if (const auto phrase = program.present<std::string>("phrase"); phrase && phrase->length() > 100)
+            {
+                error_message = "passphrase must not exceed 100 characters";
                 return false;
             }
 
