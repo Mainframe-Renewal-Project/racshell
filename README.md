@@ -50,9 +50,9 @@ The following commands are currently implemented in `racshell/`.
 | `deleteresource` | Resource | Delete RACF resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--cdtinfo`, `--cfdef`, `--dlfdata`, `--eim`, `--kerb`, `--icsf`, `--ictx`, `--idtparms`, `--jes`, `--mfpolicy`, `--proxy`, `--session`, `--sigver`, `--ssignon`, `--stdata`, `--svfmr`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchresource` | Resource | Search RACF resource profiles by class | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `permitdataset` | Permit | Grant access to dataset profile | `--generic`, `--volume`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `permitdataset` | Permit | Grant access to dataset profile | `--generic`, `--volume` (max 8 chars), `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `permitresource` | Permit | Grant access to resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `deletepermitdataset` | Permit | Revoke access to dataset profile | `--generic`, `--volume`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `deletepermitdataset` | Permit | Revoke access to dataset profile | `--generic`, `--volume` (max 8 chars), `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletepermitresource` | Permit | Revoke access to resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `addkeyring` | Keyring | Create a RACF keyring | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletekeyring` | Keyring | Delete a RACF keyring | `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -773,7 +773,7 @@ Usage:
 Options:
 
 - `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
-- `--volume` volume name for the dataset
+- `--volume <volume>` volume name for the dataset (maximum 8 characters)
 - `-t, --traits` permit traits (repeatable), e.g. `base:access=READ`
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
@@ -807,7 +807,7 @@ Usage:
 Options:
 
 - `-g, --generic` treat the dataset name as a generic profile
-- `--volume` volume name for the dataset
+- `--volume <volume>` volume name for the dataset (maximum 8 characters)
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
