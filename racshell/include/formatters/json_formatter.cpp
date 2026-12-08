@@ -137,6 +137,21 @@ std::string JsonFormatter::format(const DatasetData &dataset)
     output["access_count"] = dataset.access_count;
 
     add_if_present(output, dataset.csdata, "csdata");
+
+    if (dataset.all_segments)
+    {
+        for (const auto &segment : dataset.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+
+            output[segment.key()] = segment.value();
+        }
+    }
+
     add_access_list_to_json(output, dataset.access_list);
 
     return output.dump(2);

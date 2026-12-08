@@ -9,6 +9,8 @@
 struct DatasetData
 {
     std::string dataset;
+    bool all_segments = false;
+    nlohmann::json profile;
     std::string owner;
     std::string uacc;
     bool audited = false;

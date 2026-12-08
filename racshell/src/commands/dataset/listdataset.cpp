@@ -18,10 +18,15 @@ int main(int argc, char *argv[])
     racshell::add_toggle_argument(program, "-g", "--generic", "treat the dataset name as a generic profile");
     racshell::add_toggle_argument(program, "-x", "--csdata", "list CSDATA segment");
     racshell::add_toggle_argument(program, "-l", "--access", "list access control list");
+    racshell::add_toggle_argument(program, "-a", "--all-segments", "list all profile segments");
     racshell::add_no_color_argument(program);
     racshell::add_toggle_argument(program, "-d", "--debug", "debug sear request and response");
     racshell::add_toggle_argument(program, "-j", "--json", "output as JSON");
-    racshell::add_toggle_argument(program, "-a", "--all-json", "output full raw SEAR JSON response");
+    program.add_argument("--all-json")
+        .help("output full raw SEAR JSON response")
+        .default_value(false)
+        .implicit_value(true)
+        .nargs(0);
 
     try
     {
@@ -48,7 +53,8 @@ int main(int argc, char *argv[])
     const bool debug = program.get<bool>("debug");
     const bool json_output = program.get<bool>("json");
     const bool all_json = program.get<bool>("all-json");
-    const bool csdata = program.get<bool>("csdata");
+    const bool all_segments = program.get<bool>("all-segments");
+    const bool csdata = all_segments || program.get<bool>("csdata");
     const bool access = program.get<bool>("access");
 
     nlohmann::json request = {
@@ -82,6 +88,8 @@ int main(int argc, char *argv[])
 
     DatasetData dataset_data;
     dataset_data.dataset = dataset;
+    dataset_data.all_segments = all_segments;
+    dataset_data.profile = profile;
 
     racshell::assign_string(base, "base:owner", dataset_data.owner);
     racshell::assign_string(base, "base:universal_access", dataset_data.uacc);
