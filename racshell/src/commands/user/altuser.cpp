@@ -5,6 +5,7 @@ int main(int argc, char *argv[])
     const std::vector<racshell::TraitArg> trait_args = {
         {"-n", "--name",           "base:name",           "full name of the user"},
         {"-s", "--special",        "base:special",        "special user flag, e.g. true or false"},
+        {"", "--owner", "base:owner", "owner of the user"},
         {"-o", "--omvs-uid",       "omvs:uid",            "z/OS Unix user ID (UID) for the user"},
         {"-d", "--omvs-home-dir",  "omvs:home_directory", "z/OS Unix home directory for the user"},
         {"", "--shell", "omvs:default_shell", "z/OS Unix default shell for the user"},
