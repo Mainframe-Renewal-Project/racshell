@@ -18,10 +18,19 @@ int main(int argc, char *argv[])
     racshell::add_toggle_argument(program, "-u", "--users", "list connected users");
     racshell::add_toggle_argument(program, "-x", "--csdata", "list CSDATA segment");
     racshell::add_toggle_argument(program, "-o", "--omvs", "list OMVS segment");
+    program.add_argument("-a", "--all-segments")
+        .help("list all profile segments")
+        .default_value(false)
+        .implicit_value(true)
+        .nargs(0);
     racshell::add_no_color_argument(program);
     racshell::add_toggle_argument(program, "-d", "--debug", "debug sear request and response");
     racshell::add_toggle_argument(program, "-j", "--json", "output as JSON");
-    racshell::add_toggle_argument(program, "-a", "--all-json", "output full raw SEAR JSON response");
+    program.add_argument("--all-json")
+        .help("output full raw SEAR JSON response")
+        .default_value(false)
+        .implicit_value(true)
+        .nargs(0);
 
     try
     {
@@ -48,10 +57,11 @@ int main(int argc, char *argv[])
 
         bool debug = program.get<bool>("debug");
         bool users = program.get<bool>("users");
-        bool omvs = program.get<bool>("omvs");
+        bool all_segments = program.get<bool>("all-segments");
+        bool omvs = all_segments || program.get<bool>("omvs");
         bool json_output = program.get<bool>("json");
         bool all_json = program.get<bool>("all-json");
-        bool csdata = program.get<bool>("csdata");
+        bool csdata = all_segments || program.get<bool>("csdata");
         const std::string request_group = racshell::to_racf_identifier_text(input);
 
         nlohmann::json req = {
