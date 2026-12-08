@@ -576,12 +576,17 @@ std::string TextFormatter::format(const DatasetData &dataset)
 
     append_csdata(ss, dataset.csdata);
 
-    if (dataset.all_segments)
+    if (dataset.all_segments || !dataset.requested_segments.empty())
     {
         for (const auto &segment : dataset.profile.items())
         {
             if (segment.key() == "base" || segment.key() == "csdata" ||
                 segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!dataset.all_segments &&
+                std::find(dataset.requested_segments.begin(), dataset.requested_segments.end(), segment.key()) == dataset.requested_segments.end())
             {
                 continue;
             }
@@ -616,12 +621,17 @@ std::string TextFormatter::format(const ResourceData &resource)
 
     append_csdata(ss, resource.csdata);
 
-    if (resource.all_segments)
+    if (resource.all_segments || !resource.requested_segments.empty())
     {
         for (const auto &segment : resource.profile.items())
         {
             if (segment.key() == "base" || segment.key() == "csdata" ||
                 segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!resource.all_segments &&
+                std::find(resource.requested_segments.begin(), resource.requested_segments.end(), segment.key()) == resource.requested_segments.end())
             {
                 continue;
             }

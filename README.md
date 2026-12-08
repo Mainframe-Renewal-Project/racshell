@@ -44,12 +44,12 @@ The following commands are currently implemented in `racshell/`.
 | `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `altdataset` | Dataset | Alter RACF dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletedataset` | Dataset | Delete RACF dataset profile | `--generic`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listdataset` | Dataset | Display RACF dataset profile details | `--generic`, `--csdata`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `listdataset` | Dataset | Display RACF dataset profile details | `--generic`, `--csdata`, `--dfp`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchdatasets` | Dataset | Search RACF dataset profiles | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `addresource` | Resource | Create RACF resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `altresource` | Resource | Alter RACF resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteresource` | Resource | Delete RACF resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--cdtinfo`, `--cfdef`, `--dlfdata`, `--eim`, `--kerb`, `--icsf`, `--ictx`, `--idtparms`, `--jes`, `--mfpolicy`, `--proxy`, `--session`, `--sigver`, `--ssignon`, `--stdata`, `--svfmr`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchresource` | Resource | Search RACF resource profiles by class | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `permitdataset` | Permit | Grant access to dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `permitresource` | Permit | Grant access to resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -583,6 +583,8 @@ Options:
 
 - `-g, --generic` treat the dataset name as a generic profile
 - `-x, --csdata` list CSDATA segment
+- `--dfp` list DFP segment
+- `--tme` list TME segment
 - `-l, --access` list access control list
 - `-a, --all-segments` list all profile segments
 - `-n, --no-color` disable colored output
@@ -668,6 +670,23 @@ Usage:
 Options:
 
 - `-x, --csdata` list CSDATA segment
+- `--cdtinfo` list CDTINFO segment
+- `--cfdef` list CFDEF segment
+- `--dlfdata` list DLFDATA segment
+- `--eim` list EIM segment
+- `--kerb` list KERB segment
+- `--icsf` list ICSF segment
+- `--ictx` list ICTX segment
+- `--idtparms` list IDTPARMS segment
+- `--jes` list JES segment
+- `--mfpolicy` list MFPOLICY segment
+- `--proxy` list PROXY segment
+- `--session` list SESSION segment
+- `--sigver` list SIGVER segment
+- `--ssignon` list SSIGNON segment
+- `--stdata` list STDATA segment
+- `--svfmr` list SVFMR segment
+- `--tme` list TME segment
 - `-l, --access` list access control list
 - `-a, --all-segments` list all profile segments
 - `-n, --no-color` disable colored output

@@ -281,6 +281,17 @@ namespace racshell
             .nargs(0);
     }
 
+    inline void add_toggle_argument(argparse::ArgumentParser &program,
+                                    const char *long_name,
+                                    const char *help_text)
+    {
+        program.add_argument(long_name)
+            .help(help_text)
+            .default_value(false)
+            .implicit_value(true)
+            .nargs(0);
+    }
+
     /**
     * @brief Adds the -n/--no-color/--no-colour flag to a command.
      * @param program Target argument parser.

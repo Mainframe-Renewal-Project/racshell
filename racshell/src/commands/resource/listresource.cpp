@@ -1,7 +1,10 @@
 #include <argparse.hpp>
+#include <array>
 #include <string>
 #include <iostream>
 #include <memory>
+#include <utility>
+#include <vector>
 
 #include "sear/sear.h"
 #include "include/racshell/output_formatter.hpp"
@@ -19,8 +22,34 @@ int main(int argc, char *argv[])
     program.add_argument("class")
         .help("resource profile class, e.g. facility");
 
+    const std::array<std::pair<const char *, const char *>, 17> resource_segments = {{
+        {"cdtinfo", "CDTINFO"},
+        {"cfdef", "CFDEF"},
+        {"dlfdata", "DLFDATA"},
+        {"eim", "EIM"},
+        {"kerb", "KERB"},
+        {"icsf", "ICSF"},
+        {"ictx", "ICTX"},
+        {"idtparms", "IDTPARMS"},
+        {"jes", "JES"},
+        {"mfpolicy", "MFPOLICY"},
+        {"proxy", "PROXY"},
+        {"session", "SESSION"},
+        {"sigver", "SIGVER"},
+        {"ssignon", "SSIGNON"},
+        {"stdata", "STDATA"},
+        {"svfmr", "SVFMR"},
+        {"tme", "TME"},
+    }};
+
     // Optional parameters for data not displayed by default
     racshell::add_toggle_argument(program, "-x", "--csdata", "list CSDATA segment");
+    for (const auto &[segment_name, segment_label] : resource_segments)
+    {
+        const std::string long_name = "--" + std::string(segment_name);
+        const std::string help_text = "list " + std::string(segment_label) + " segment";
+        racshell::add_toggle_argument(program, long_name.c_str(), help_text.c_str());
+    }
     racshell::add_toggle_argument(program, "-l", "--access", "list access control list");
     racshell::add_toggle_argument(program, "-a", "--all-segments", "list all profile segments");
     racshell::add_no_color_argument(program);
@@ -68,6 +97,14 @@ int main(int argc, char *argv[])
     const bool all_segments = program.get<bool>("all-segments");
     const bool csdata = all_segments || program.get<bool>("csdata");
     const bool access = program.get<bool>("access");
+    std::vector<std::string> requested_segments;
+    for (const auto &segment_option : resource_segments)
+    {
+        if (program.get<bool>(segment_option.first))
+        {
+            requested_segments.emplace_back(segment_option.first);
+        }
+    }
 
     nlohmann::json request = {
         {"operation", "extract"},
@@ -95,6 +132,7 @@ int main(int argc, char *argv[])
     resource_data.resource = display_resource;
     resource_data.resource_class = display_resource_class;
     resource_data.all_segments = all_segments;
+    resource_data.requested_segments = std::move(requested_segments);
     resource_data.base = sear_info.base;
     resource_data.profile = sear_info.profile;
     racshell::assign_string(sear_info.base, "base:owner", resource_data.owner);

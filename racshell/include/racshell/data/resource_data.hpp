@@ -11,6 +11,7 @@ struct ResourceData
     std::string resource;
     std::string resource_class;
     bool all_segments = false;
+    std::vector<std::string> requested_segments;
     std::string owner;
     std::string uacc;
     nlohmann::json profile;

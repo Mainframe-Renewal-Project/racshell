@@ -10,6 +10,7 @@ struct DatasetData
 {
     std::string dataset;
     bool all_segments = false;
+    std::vector<std::string> requested_segments;
     nlohmann::json profile;
     std::string owner;
     std::string uacc;
