@@ -27,10 +27,74 @@ int main(int argc, char *argv[])
         .setup_extra_args = [trait_args](argparse::ArgumentParser &program)
         {
             racshell::register_trait_args(program, trait_args);
+            program.add_argument("--region-size")
+                .help("default TSO region size (maximum 8 digits)");
+        },
+        .validate_extra_args = [](const argparse::ArgumentParser &program, std::string &error_message)
+        {
+            if (const auto name = program.present<std::string>("name"); name && name->length() > 20)
+            {
+                error_message = "user name must not exceed 20 characters";
+                return false;
+            }
+            if (const auto owner = program.present<std::string>("owner"); owner && owner->length() > 8)
+            {
+                error_message = "owner userid must not exceed 8 characters";
+                return false;
+            }
+            if (const auto home_directory = program.present<std::string>("omvs-home-dir"); home_directory && home_directory->length() > 32)
+            {
+                error_message = "z/OS Unix home directory must not exceed 32 characters";
+                return false;
+            }
+            if (const auto shell = program.present<std::string>("shell"); shell && shell->length() > 32)
+            {
+                error_message = "z/OS Unix shell path must not exceed 32 characters";
+                return false;
+            }
+            if (const auto default_group = program.present<std::string>("default-group"); default_group && default_group->length() > 8)
+            {
+                error_message = "default group must not exceed 8 characters";
+                return false;
+            }
+            if (const auto logon_procedure = program.present<std::string>("logon-procedure"); logon_procedure && logon_procedure->length() > 8)
+            {
+                error_message = "TSO logon procedure must not exceed 8 characters";
+                return false;
+            }
+
+            const auto region_size = program.present<std::string>("region-size");
+            if (!region_size)
+            {
+                return true;
+            }
+            if (region_size->empty() || region_size->length() > 8)
+            {
+                error_message = "default TSO region size must contain 1 to 8 digits";
+                return false;
+            }
+            for (const char digit : *region_size)
+            {
+                if (digit < '0' || digit > '9')
+                {
+                    error_message = "default TSO region size must contain 1 to 8 digits";
+                    return false;
+                }
+            }
+            return true;
         },
         .apply_extra_args = [trait_args](argparse::ArgumentParser &program, nlohmann::json &request)
         {
             racshell::apply_trait_args(program, request, trait_args);
+            if (const auto region_size = program.present<std::string>("region-size"))
+            {
+                unsigned int numeric_region_size = 0;
+                for (const char digit : *region_size)
+                {
+                    numeric_region_size = numeric_region_size * 10 + static_cast<unsigned int>(digit - '0');
+                }
+                request["traits"]["tso:default_region_size"] = numeric_region_size;
+            }
         }};
 
     return racshell::run_add_entity_command(argc, argv, spec);
