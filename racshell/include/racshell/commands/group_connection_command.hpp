@@ -24,6 +24,7 @@ namespace racshell
         bool with_traits;
         const char *traits_help;     // ignored when with_traits is false
         std::function<void(argparse::ArgumentParser &)> setup_extra_args = nullptr;
+        std::function<bool(const argparse::ArgumentParser &, std::string &)> validate_extra_args = nullptr;
         std::function<void(argparse::ArgumentParser &, nlohmann::json &)> apply_extra_args = nullptr;
     };
 
@@ -63,6 +64,16 @@ namespace racshell
             print_error(std::cerr, err.what());
             std::cerr << program;
             return 1;
+        }
+
+        if (spec.validate_extra_args)
+        {
+            std::string validation_error;
+            if (!spec.validate_extra_args(program, validation_error))
+            {
+                print_error(std::cerr, validation_error);
+                return 1;
+            }
         }
 
         set_color_output_enabled(!program.get<bool>("no-color"));

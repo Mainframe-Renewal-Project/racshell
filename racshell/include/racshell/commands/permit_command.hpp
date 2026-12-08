@@ -83,6 +83,11 @@ namespace racshell
         const bool all_json = program.get<bool>("all-json");
 
         const std::string userid = program.get<std::string>("userid");
+        if (userid.length() > 8)
+        {
+            print_error(std::cerr, "Invalid input, userid must not exceed 8 characters");
+            return 1;
+        }
         const std::string request_userid = to_racf_identifier_text(userid);
 
         nlohmann::json request = {

@@ -22,6 +22,20 @@ int main(int argc, char *argv[])
         {
             racshell::register_trait_args(program, trait_args);
         },
+        .validate_extra_args = [](const argparse::ArgumentParser &program, std::string &error_message)
+        {
+            if (const auto owner = program.present<std::string>("owner"); owner && owner->length() > 8)
+            {
+                error_message = "owner userid must not exceed 8 characters";
+                return false;
+            }
+            if (const auto superior_group = program.present<std::string>("superior-group"); superior_group && superior_group->length() > 8)
+            {
+                error_message = "superior group must not exceed 8 characters";
+                return false;
+            }
+            return true;
+        },
         .apply_extra_args = [trait_args](argparse::ArgumentParser &program, nlohmann::json &request)
         {
             racshell::apply_trait_args(program, request, trait_args);

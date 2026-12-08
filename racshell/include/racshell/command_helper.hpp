@@ -506,6 +506,27 @@ namespace racshell
             std::string key = trait.substr(0, sep);
             std::string value = trait.substr(sep + 1);
 
+            std::string trait_key = key;
+            if (trait_key.rfind("set:", 0) == 0)
+                trait_key.erase(0, 4);
+            else if (trait_key.rfind("add:", 0) == 0 || trait_key.rfind("del:", 0) == 0)
+                trait_key.erase(0, 4);
+            else if (trait_key.rfind("remove:", 0) == 0 || trait_key.rfind("delete:", 0) == 0)
+                trait_key.erase(0, 7);
+
+            const bool racf_identifier_trait =
+                trait_key == "base:owner" ||
+                trait_key == "base:default_group" ||
+                trait_key == "base:superior_group" ||
+                trait_key == "base:group" ||
+                trait_key == "base:notify_userid" ||
+                trait_key == "base:access_id";
+            if (racf_identifier_trait && value.length() > 8)
+            {
+                print_error(std::cerr, "RACF user and group identifiers must not exceed 8 characters");
+                return false;
+            }
+
             // Convert to lowercase for case-insensitive comparison
             std::string value_lower = value;
             std::transform(value_lower.begin(), value_lower.end(), value_lower.begin(),

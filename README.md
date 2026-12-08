@@ -62,6 +62,7 @@ The following commands are currently implemented in `racshell/`.
 
 All commands accept `-n`, `--no-color`, or `--no-colour` to disable coloured output.
 All commands also provide `-h, --help` and `-v, --version`.
+RACF user IDs and group IDs must not exceed 8 characters.
 
 ## System Options
 
