@@ -20,8 +20,8 @@ The following commands are currently implemented in `racshell/`.
 
 | Command | Category | Purpose | Key Options |
 | --- | --- | --- | --- |
-| `adduser` | User | Create RACF user | `--traits`, `--name`, `--special`, `--read-only-auditor`, `--auditor`, `--restricted`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--region-size`, `--password`, `--phrase`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--read-only-auditor`, `--auditor`, `--restricted`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--region-size`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `adduser` | User | Create RACF user | `--traits`, `--name`, `--special`, `--read-only-auditor`, `--auditor`, `--operations`, `--never-contain`, `--restricted`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--region-size`, `--password`, `--phrase`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--read-only-auditor`, `--auditor`, `--operations`, `--never-contain`, `--restricted`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--region-size`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteuser` | User | Delete RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchusers` | User | Search RACF users | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -200,6 +200,8 @@ Options:
 - `--special` grant the user SPECIAL authority
 - `--read-only-auditor` grant the user read only auditor
 - `--auditor` grant the user AUDITOR authority
+- `--operations` grant the user OPERATIONS authority
+- `--never-contain` prevent the user from being contained
 - `--restricted` restrict global access checking for the user
 - `-g, --default-group <group>` default RACF group for the user (maximum 8 characters)
 - `--owner <userid>` owner of the user (maximum 8 characters)
@@ -234,6 +236,8 @@ Options:
 - `-s, --special <true|false>` set the user SPECIAL attribute
 - `--read-only-auditor` grant the user READONLY authority
 - `--auditor` grant the user AUDITOR authority
+- `--operations` grant the user OPERATIONS authority
+- `--never-contain` prevent the user from being contained
 - `--restricted` restrict global access checking for the user
 - `-g, --default-group <group>` default RACF group for the user (maximum 8 characters)
 - `--owner <userid>` owner of the user (maximum 8 characters)

@@ -7,6 +7,8 @@ int main(int argc, char *argv[])
         {"", "--special", "base:special", "grant the user SPECIAL attribute", true},
         {"", "--read-only-auditor", "base:read_only_auditor", "grant the user READONLY attribute", true},
         {"", "--auditor", "base:auditor", "grant the user AUDITOR attribute", true},
+        {"", "--operations", "base:operations", "grant the user OPERATIONS attribute", true},
+        {"", "--never-contain", "base:never_contain", "prevent the user from being contained", true},
         {"", "--restricted", "base:restrict_global_access_checking", "restrict global access checking for the user", true},
         {"-g", "--default-group", "base:default_group", "default RACF group for the user"},
         {"", "--owner", "base:owner", "owner of the user"},
