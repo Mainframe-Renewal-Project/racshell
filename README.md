@@ -1,13 +1,13 @@
 
 
-![C++ Version](https://img.shields.io/badge/https%3A%2F%2Fimg.shields.io%2Fbadge%2Fany_text-C%2B%2B17-blue?label=C%2B%2B%20Version)
+![C++ Version](https://img.shields.io/badge/https%3A%2F%2Fimg.shields.io%2Fbadge%2Fany_text-C%2B%2B20-blue?label=C%2B%2B20%20Version)
 ![z/OS Version](https://img.shields.io/badge/https%3A%2F%2Fimg.shields.io%2Fbadge%2Fany_text-z%2FOS%203.1%2B-blue?label=OS)
 
 ![RACSHELL Logo](https://github.com/Mainframe-Renewal-Project/racshell/blob/main/logo.png)
 
 # RACSHELL
 
-Open source RACF shell interface intended for z/OS Unix SSH sessions. Built with SEAR and C++17.
+Open source RACF shell interface intended for z/OS Unix SSH sessions. Built with SEAR and C++20.
 
 ## Permissions
 
@@ -800,7 +800,7 @@ To compile RACSHELL you will need the following software:
 - CMake from zOpen
 - zoslib from zOpen
 - OpenSSL 4.x.x or higher from zOpen
-- IBM Clangd compiler 2.1 or higher (C++17 is a hard pre-requisite)
+- IBM Clangd compiler 2.2 or higher (C++20 is a hard pre-requisite)
 
 First pull in the RACSHELL repository:
 
