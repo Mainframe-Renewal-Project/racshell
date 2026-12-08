@@ -37,6 +37,12 @@ target_include_directories(
 # Link racshell with the sear library target defined in sear/CMakeLists.txt
 target_link_libraries(racshell PUBLIC sear)
 
+if(MSVC)
+    target_compile_options(racshell PUBLIC /W4)
+else()
+    target_compile_options(racshell PUBLIC -Wall -Wextra -Wpedantic)
+endif()
+
 # User commands
 add_executable(adduser "racshell/src/commands/user/adduser.cpp")
 target_link_libraries(adduser racshell -static)
