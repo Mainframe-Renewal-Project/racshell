@@ -197,7 +197,7 @@ Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:name='John Doe' omvs:uid=24`
 - `--name <name>` full name of the user (maximum 20 characters)
-- `--special` grant the user SPECIAL authority
+- `--special` grant the user system SPECIAL authority
 - `--read-only-auditor` grant the user read only auditor
 - `--auditor` grant the user AUDITOR authority
 - `--operations` grant the user OPERATIONS authority
