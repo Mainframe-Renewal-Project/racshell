@@ -235,35 +235,6 @@ namespace
         }
     }
 
-    void print_user_list(std::stringstream &ss, const std::string &heading, const nlohmann::json &users)
-    {
-        append_label(ss, heading);
-        ss << "\n";
-        for (std::size_t index = 0; index < users.size(); ++index)
-        {
-            const auto &user = users[index];
-            ss << tree_branch(index + 1 == users.size());
-            append_styled_value(ss, user.value("userid", ""));
-            ss << " (";
-            append_styled_value(ss, user.value("authority", ""));
-            ss << ")\n";
-        }
-    }
-
-    void print_group_list(std::stringstream &ss, const std::string &heading, const nlohmann::json &groups)
-    {
-        append_label(ss, heading);
-        ss << "\n";
-        for (std::size_t index = 0; index < groups.size(); ++index)
-        {
-            const auto &group = groups[index];
-            ss << tree_branch(index + 1 == groups.size());
-            append_styled_value(ss, racshell::value_to_text(group));
-            ss << "\n";
-        }
-    }
-
-    
     void append_comparison_value(std::stringstream &ss,
                                  const std::string &left_groupid,
                                  const std::string &right_groupid,
