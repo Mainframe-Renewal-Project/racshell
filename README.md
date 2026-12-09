@@ -23,9 +23,9 @@ The following commands are currently implemented in `racshell/`.
 | `adduser` | User | Create RACF user | `--traits`, `--name`, `--special`, `--read-only-auditor`, `--auditor`, `--operations`, `--never-contain`, `--restricted`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--region-size`, `--password`, `--phrase`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--read-only-auditor`, `--auditor`, `--operations`, `--never-contain`, `--restricted`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--region-size`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteuser` | User | Delete RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
+| `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `-O, --omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchusers` | User | Search RACF users | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `compareusers` | User | Compare two RACF users | `--groups`, `--security`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
+| `compareusers` | User | Compare two RACF users | `--groups`, `--security`, `--tso`, `--kerberos`, `--cics`, `-O, --omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `resume` | User | Resume a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `revoke` | User | Revoke a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `contain` | User | Contain a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -36,10 +36,10 @@ The following commands are currently implemented in `racshell/`.
 | `deletegroup` | Group | Delete RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `connect` | Group | Connect user to RACF group | `--traits`, `--owner`, `--special`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `remove` | Group | Remove user from RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listgroup` | Group | Display RACF group details | `--users`, `--omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
+| `listgroup` | Group | Display RACF group details | `--users`, `-O, --omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchgroups` | Group | Search RACF groups | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `comparegroups` | Group | Compare two RACF groups | `--users`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
-| `groupchart` | Group | Draw the group hierarchy as an org chart | `--levels`, `--width`, `--vertical`, `--omvs`, `--users`, `--json`, `--debug`, `--no-color` |
+| `comparegroups` | Group | Compare two RACF groups | `--users`, `-O, --omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
+| `groupchart` | Group | Draw the group hierarchy as an org chart | `--levels`, `--width`, `--vertical`, `-O, --omvs`, `--users`, `--json`, `--debug`, `--no-color` |
 | `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--installation-data`, `--dataset-model`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `altdataset` | Dataset | Alter RACF dataset profile | `--traits`, `--installation-data`, `--dataset-model`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletedataset` | Dataset | Delete RACF dataset profile | `--generic`, `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -284,7 +284,7 @@ Options:
 - `-t, --tso` list TSO segment
 - `-k, --kerberos` list Kerberos segment
 - `-c, --cics` list CICS segment
-- `--omvs` list OMVS segment
+- `-O, --omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
 - `-a, --all-segments` list all profile segments
 - `-n, --no-color` disable coloured output
@@ -323,7 +323,7 @@ Options:
 - `-t, --tso` compare TSO segment
 - `-k, --kerberos` compare Kerberos segment
 - `-c, --cics` compare CICS segment
-- `--omvs` compare OMVS segment
+- `-O, --omvs` compare OMVS segment
 - `-x, --csdata` compare CSDATA segment
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
@@ -480,7 +480,7 @@ Usage:
 Options:
 
 - `-u, --users` list connected users
-- `--omvs` list OMVS segment
+- `-O, --omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
 - `-a, --all-segments` list all profile segments
 - `-n, --no-color` disable coloured output
@@ -515,7 +515,7 @@ Usage:
 Options:
 
 - `-u, --users` compare connected users
-- `--omvs` compare OMVS segment
+- `-O, --omvs` compare OMVS segment
 - `-x, --csdata` compare CSDATA segment
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
@@ -535,7 +535,7 @@ Options:
 - `-l, --levels` maximum levels below the root (0 for unlimited)
 - `-w, --width` maximum chart width before switching to vertical layout (0 for terminal width)
 - `-v, --vertical` stack subgroups vertically
-- `--omvs` show OMVS segment presence and GID for each group
+- `-O, --omvs` show OMVS segment presence and GID for each group
 - `-u, --users` show connected user count for each group, capped at `100+`
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response

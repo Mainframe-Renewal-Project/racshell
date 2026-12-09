@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
 
     racshell::add_toggle_argument(program, "-u", "--users", "list connected users");
     racshell::add_toggle_argument(program, "-x", "--csdata", "list CSDATA segment");
-    racshell::add_toggle_argument(program, "--omvs", "list OMVS segment");
+    racshell::add_toggle_argument(program, "-O", "--omvs", "list OMVS segment");
     program.add_argument("-a", "--all-segments")
         .help("list all profile segments")
         .default_value(false)
