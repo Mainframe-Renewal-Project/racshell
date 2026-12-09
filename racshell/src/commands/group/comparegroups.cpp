@@ -181,7 +181,7 @@ int main(int argc, char *argv[])
         .help("second RACF group to compare");
 
     racshell::add_toggle_argument(program, "-u", "--users", "compare connected users");
-    racshell::add_toggle_argument(program, "-o", "--omvs", "compare OMVS segment");
+    racshell::add_toggle_argument(program, "--omvs", "compare OMVS segment");
     racshell::add_toggle_argument(program, "-x", "--csdata", "compare CSDATA segment");
     racshell::add_no_color_argument(program);
     racshell::add_toggle_argument(program, "-d", "--debug", "debug sear request and response");

@@ -625,7 +625,7 @@ int main(int argc, char *argv[])
         .default_value(0);
 
     racshell::add_toggle_argument(program, "-v", "--vertical", "stack subgroups vertically (automatic when the chart is wider than the terminal)");
-    racshell::add_toggle_argument(program, "-o", "--omvs", "show whether each group has an OMVS segment and its GID");
+    racshell::add_toggle_argument(program, "--omvs", "show whether each group has an OMVS segment and its GID");
     racshell::add_toggle_argument(program, "-u", "--users", "show connected user count for each group (capped at 100+)");
     racshell::add_no_color_argument(program);
     racshell::add_toggle_argument(program, "-d", "--debug", "debug sear request and response");

@@ -204,8 +204,8 @@ Options:
 - `--never-contain` prevent the user from being contained
 - `--restricted` restrict global access checking for the user
 - `-g, --default-group <group>` default RACF group for the user (maximum 8 characters)
-- `--owner <userid>` owner of the user (maximum 8 characters)
-- `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
+- `-o, --owner <userid>` owner of the user (maximum 8 characters)
+- `--omvs-uid <uid>` z/OS Unix user ID (UID) for the user
 - `--omvs-home-dir <directory>` z/OS Unix home directory for the user (maximum 32 characters)
 - `--shell <path>` z/OS Unix default shell for the user (maximum 32 characters)
 - `--installation-data <text>` installation data for the user (maximum 255 characters)
@@ -240,8 +240,8 @@ Options:
 - `--never-contain` prevent the user from being contained
 - `--restricted` restrict global access checking for the user
 - `-g, --default-group <group>` default RACF group for the user (maximum 8 characters)
-- `--owner <userid>` owner of the user (maximum 8 characters)
-- `-o, --omvs-uid <uid>` z/OS Unix user ID (UID) for the user
+- `-o, --owner <userid>` owner of the user (maximum 8 characters)
+- `--omvs-uid <uid>` z/OS Unix user ID (UID) for the user
 - `--omvs-home-dir <directory>` z/OS Unix home directory for the user (maximum 32 characters)
 - `--shell <path>` z/OS Unix default shell for the user (maximum 32 characters)
 - `--installation-data <text>` installation data for the user (maximum 255 characters)
@@ -284,7 +284,7 @@ Options:
 - `-t, --tso` list TSO segment
 - `-k, --kerberos` list Kerberos segment
 - `-c, --cics` list CICS segment
-- `-o, --omvs` list OMVS segment
+- `--omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
 - `-a, --all-segments` list all profile segments
 - `-n, --no-color` disable coloured output
@@ -323,7 +323,7 @@ Options:
 - `-t, --tso` compare TSO segment
 - `-k, --kerberos` compare Kerberos segment
 - `-c, --cics` compare CICS segment
-- `-o, --omvs` compare OMVS segment
+- `--omvs` compare OMVS segment
 - `-x, --csdata` compare CSDATA segment
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
@@ -480,7 +480,7 @@ Usage:
 Options:
 
 - `-u, --users` list connected users
-- `-o, --omvs` list OMVS segment
+- `--omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
 - `-a, --all-segments` list all profile segments
 - `-n, --no-color` disable coloured output
@@ -515,7 +515,7 @@ Usage:
 Options:
 
 - `-u, --users` compare connected users
-- `-o, --omvs` compare OMVS segment
+- `--omvs` compare OMVS segment
 - `-x, --csdata` compare CSDATA segment
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
@@ -535,7 +535,7 @@ Options:
 - `-l, --levels` maximum levels below the root (0 for unlimited)
 - `-w, --width` maximum chart width before switching to vertical layout (0 for terminal width)
 - `-v, --vertical` stack subgroups vertically
-- `-o, --omvs` show OMVS segment presence and GID for each group
+- `--omvs` show OMVS segment presence and GID for each group
 - `-u, --users` show connected user count for each group, capped at `100+`
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response

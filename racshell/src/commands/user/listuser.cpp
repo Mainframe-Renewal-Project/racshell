@@ -24,7 +24,7 @@ int main(int argc, char *argv[])
     racshell::add_toggle_argument(program, "-t", "--tso", "list TSO segment");
     racshell::add_toggle_argument(program, "-k", "--kerberos", "list kerberos segment");
     racshell::add_toggle_argument(program, "-c", "--cics", "list CICS segment");
-    racshell::add_toggle_argument(program, "-o", "--omvs", "list OMVS segment");
+    racshell::add_toggle_argument(program, "--omvs", "list OMVS segment");
     racshell::add_toggle_argument(program, "-x", "--csdata", "list CSDATA segment");
     program.add_argument("-a", "--all-segments")
         .help("list all profile segments")
