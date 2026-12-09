@@ -519,13 +519,30 @@ std::string TextFormatter::format(const GroupData &group)
         }
     }
 
-    if (!group.omvs.is_null() && !group.omvs.empty())
-    {
-        append_segment_heading(ss, "OMVS");
-        append_tree_json(ss, group.omvs);
-    }
-
     append_csdata(ss, group.csdata);
+
+    if (group.all_segments || !group.requested_segments.empty())
+    {
+        for (const auto &segment : group.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!group.all_segments &&
+                std::find(group.requested_segments.begin(), group.requested_segments.end(), segment.key()) == group.requested_segments.end())
+            {
+                continue;
+            }
+
+            std::string heading = segment.key();
+            std::transform(heading.begin(), heading.end(), heading.begin(), [](unsigned char character)
+                           { return static_cast<char>(std::toupper(character)); });
+            append_segment_heading(ss, heading);
+            append_tree_json(ss, segment.value());
+        }
+    }
 
     return ss.str();
 }

@@ -14,6 +14,9 @@ struct GroupUser
 struct GroupData
 {
     std::string groupid;
+    bool all_segments = false;
+    std::vector<std::string> requested_segments;
+    nlohmann::json profile;
     std::string owner;
     std::string created_date;
     std::string superior_group;
@@ -21,8 +24,7 @@ struct GroupData
     bool universal = false;
     bool terminal_universal_access = false;
     std::vector<GroupUser> connected_users;
-    nlohmann::json omvs;
-    nlohmann::json csdata; 
+    nlohmann::json csdata;
 };
 
 #endif // GROUP_DATA_HPP

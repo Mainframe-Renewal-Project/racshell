@@ -2,6 +2,8 @@
 #include <string>
 #include <iostream>
 #include <memory>
+#include <utility>
+#include <vector>
 
 #include "sear/sear.h"
 #include "include/racshell/output_formatter.hpp"
@@ -18,6 +20,9 @@ int main(int argc, char *argv[])
     racshell::add_toggle_argument(program, "-u", "--users", "list connected users");
     racshell::add_toggle_argument(program, "-x", "--csdata", "list CSDATA segment");
     racshell::add_toggle_argument(program, "-O", "--omvs", "list OMVS segment");
+    racshell::add_toggle_argument(program, "--dfp", "list DFP segment");
+    racshell::add_toggle_argument(program, "-t", "--tme", "list TME segment");
+    racshell::add_toggle_argument(program, "--ovm", "list OVM segment");
     program.add_argument("-a", "--all-segments")
         .help("list all profile segments")
         .default_value(false)
@@ -57,11 +62,27 @@ int main(int argc, char *argv[])
 
         bool debug = program.get<bool>("debug");
         bool users = program.get<bool>("users");
-        bool all_segments = program.get<bool>("all-segments");
-        bool omvs = all_segments || program.get<bool>("omvs");
+        const bool all_segments = program.get<bool>("all-segments");
         bool json_output = program.get<bool>("json");
         bool all_json = program.get<bool>("all-json");
         bool csdata = all_segments || program.get<bool>("csdata");
+        std::vector<std::string> requested_segments;
+        if (program.get<bool>("omvs"))
+        {
+            requested_segments.emplace_back("omvs");
+        }
+        if (program.get<bool>("dfp"))
+        {
+            requested_segments.emplace_back("dfp");
+        }
+        if (program.get<bool>("tme"))
+        {
+            requested_segments.emplace_back("tme");
+        }
+        if (program.get<bool>("ovm"))
+        {
+            requested_segments.emplace_back("ovm");
+        }
         const std::string request_group = racshell::to_racf_identifier_text(input);
 
         nlohmann::json req = {
@@ -89,6 +110,9 @@ int main(int argc, char *argv[])
 
         GroupData group_data;
         group_data.groupid = input;
+        group_data.all_segments = all_segments;
+        group_data.requested_segments = std::move(requested_segments);
+        group_data.profile = profile;
 
         racshell::assign_string(base, "base:owner", group_data.owner);
         racshell::assign_string(base, "base:create_date", group_data.created_date);
@@ -106,11 +130,6 @@ int main(int argc, char *argv[])
                 racshell::assign_string(u, "base:connected_user_authority", gu.authority);
                 group_data.connected_users.push_back(gu);
             }
-        }
-
-        if (omvs && profile.contains("omvs"))
-        {
-            group_data.omvs = profile["omvs"];
         }
 
         if (csdata && profile.contains("csdata") && profile["csdata"].is_object())

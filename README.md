@@ -36,7 +36,7 @@ The following commands are currently implemented in `racshell/`.
 | `deletegroup` | Group | Delete RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `connect` | Group | Connect user to RACF group | `--traits`, `--owner`, `--special`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `remove` | Group | Remove user from RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listgroup` | Group | Display RACF group details | `--users`, `-O, --omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
+| `listgroup` | Group | Display RACF group details | `--users`, `-O, --omvs`, `--csdata`, `--dfp`, `-t, --tme`, `--ovm`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchgroups` | Group | Search RACF groups | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `comparegroups` | Group | Compare two RACF groups | `--users`, `-O, --omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `groupchart` | Group | Draw the group hierarchy as an org chart | `--levels`, `--width`, `--vertical`, `-O, --omvs`, `--users`, `--json`, `--debug`, `--no-color` |
@@ -482,6 +482,9 @@ Options:
 - `-u, --users` list connected users
 - `-O, --omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
+- `--dfp` list DFP segment
+- `-t, --tme` list TME segment
+- `--ovm` list OVM segment
 - `-a, --all-segments` list all profile segments
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response

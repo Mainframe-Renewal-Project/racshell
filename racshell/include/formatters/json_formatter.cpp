@@ -122,8 +122,26 @@ std::string JsonFormatter::format(const GroupData &group)
         output["connected_users"] = users;
     }
 
-    add_if_present(output, group.omvs, "omvs");
     add_if_present(output, group.csdata, "csdata");
+
+    if (group.all_segments || !group.requested_segments.empty())
+    {
+        for (const auto &segment : group.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!group.all_segments &&
+                std::find(group.requested_segments.begin(), group.requested_segments.end(), segment.key()) == group.requested_segments.end())
+            {
+                continue;
+            }
+
+            output[segment.key()] = segment.value();
+        }
+    }
 
     return output.dump(2);
 }
