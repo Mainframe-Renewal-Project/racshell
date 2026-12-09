@@ -392,7 +392,7 @@ Options:
 
 ### resetphrase
 
-Reset a RACF user's passphrase.
+Reset a RACF user's passphrase. Passphrase must not exceed 100 characters
 
 Usage:
 
@@ -400,13 +400,10 @@ Usage:
 
 Options:
 
-- Passphrase must not exceed 100 characters
 - `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
-
-NOTE: this is not tested, and is lacking of NOPASSWORD to ensure the password is not kept
 
 ### Group Commands
 
