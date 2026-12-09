@@ -31,8 +31,8 @@ The following commands are currently implemented in `racshell/`.
 | `contain` | User | Contain a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetpassword` | User | Reset RACF user password | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetphrase` | User | Reset RACF user passphrase | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `addgroup` | Group | Create RACF group | `--traits`, `--superior-group`, `--owner`, `--installation-data`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altgroup` | Group | Alter RACF group | `--traits`, `--superior-group`, `--owner`, `--installation-data`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `addgroup` | Group | Create RACF group | `--traits`, `--superior-group`, `--owner`, `--dataset-model`, `--installation-data`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altgroup` | Group | Alter RACF group | `--traits`, `--superior-group`, `--owner`, `--dataset-model`, `--installation-data`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletegroup` | Group | Delete RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `connect` | Group | Connect user to RACF group | `--traits`, `--owner`, `--special`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `remove` | Group | Remove user from RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -425,6 +425,7 @@ Options:
 - `-t, --traits` traits to set (repeatable), e.g. `base:owner=SYS1 base:superior_group=SYS1`
 - `-s, --superior-group <group>` superior group for the new group
 - `-o, --owner <userid>` owner of the new group
+- `--dataset-model` mark the group as a dataset model profile
 - `--installation-data <text>` installation data for the new group (maximum 255 characters)
 - `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the new group
 - `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the new group
@@ -446,6 +447,7 @@ Options:
 - `-t, --traits` traits to alter (repeatable), e.g. `base:owner=SYS1 omvs:gid=1234567`
 - `-s, --superior-group <group>` superior group for the group
 - `-o, --owner <userid>` owner of the group
+- `--dataset-model` mark the group as a dataset model profile
 - `--installation-data <text>` installation data for the group (maximum 255 characters)
 - `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the group
 - `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the group

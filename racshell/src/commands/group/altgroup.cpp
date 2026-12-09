@@ -5,6 +5,7 @@ int main(int argc, char *argv[])
     const std::vector<racshell::TraitArg> trait_args = {
         {"-s", "--superior-group", "base:superior_group", "superior group for the group"},
         {"-o", "--owner",          "base:owner",          "owner of the group"},
+        {"", "--dataset-model", "base:dataset_model", "mark the group as a dataset model profile", true},
         {"", "--installation-data", "base:installation_data", "installation data for the group"},
         {"-g", "--omvs-gid",       "omvs:gid",            "z/OS Unix group ID (GID) for the group"},
         {"-G", "--omvs-auto-gid",  "omvs:auto_gid",       "automatically assign a z/OS Unix GID to the group", true},
