@@ -1,13 +1,12 @@
 
-
-![C++ Version](https://img.shields.io/badge/https%3A%2F%2Fimg.shields.io%2Fbadge%2Fany_text-C%2B%2B17-blue?label=C%2B%2B%20Version)
+![C++ Version](https://img.shields.io/badge/https%3A%2F%2Fimg.shields.io%2Fbadge%2Fany_text-C%2B%2B20-blue?label=C%2B%2B20%20Version)
 ![z/OS Version](https://img.shields.io/badge/https%3A%2F%2Fimg.shields.io%2Fbadge%2Fany_text-z%2FOS%203.1%2B-blue?label=OS)
 
 ![RACSHELL Logo](https://github.com/Mainframe-Renewal-Project/racshell/blob/main/logo.png)
 
 # RACSHELL
 
-Open source RACF shell interface intended for z/OS Unix SSH sessions. Built with SEAR and C++17.
+Open source RACF shell interface intended for z/OS Unix SSH sessions. Built with SEAR and C++20.
 
 ## Permissions
 
@@ -21,39 +20,39 @@ The following commands are currently implemented in `racshell/`.
 
 | Command | Category | Purpose | Key Options |
 | --- | --- | --- | --- |
-| `adduser` | User | Create RACF user | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altuser` | User | Alter RACF user | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `adduser` | User | Create RACF user | `--traits`, `--name`, `--special`, `--read-only-auditor`, `--auditor`, `--operations`, `--never-contain`, `--restricted`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--region-size`, `--password`, `--phrase`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altuser` | User | Alter RACF user | `--traits`, `--name`, `--special`, `--read-only-auditor`, `--auditor`, `--operations`, `--never-contain`, `--restricted`, `--default-group`, `--owner`, `--omvs-uid`, `--omvs-home-dir`, `--shell`, `--installation-data`, `--account-number`, `--default-command`, `--logon-procedure`, `--region-size`, `--omvs-auto-uid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteuser` | User | Delete RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
+| `listuser` | User | Display RACF user details | `--groups`, `--tso`, `--kerberos`, `--cics`, `-O, --omvs`, `--csdata`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchusers` | User | Search RACF users | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `compareusers` | User | Compare two RACF users | `--json`, `--all-json`, `--debug`, `--no-color` |
+| `compareusers` | User | Compare two RACF users | `--groups`, `--security`, `--tso`, `--kerberos`, `--cics`, `-O, --omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `resume` | User | Resume a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `revoke` | User | Revoke a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `contain` | User | Contain a RACF user | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetpassword` | User | Reset RACF user password | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `resetphrase` | User | Reset RACF user passphrase | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `addgroup` | Group | Create RACF group | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altgroup` | Group | Alter RACF group | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `addgroup` | Group | Create RACF group | `--traits`, `--superior-group`, `--owner`, `--dataset-model`, `--installation-data`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altgroup` | Group | Alter RACF group | `--traits`, `--superior-group`, `--owner`, `--dataset-model`, `--installation-data`, `--omvs-gid`, `--omvs-auto-gid`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletegroup` | Group | Delete RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `connect` | Group | Connect user to RACF group | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `connect` | Group | Connect user to RACF group | `--traits`, `--owner`, `--special`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `remove` | Group | Remove user from RACF group | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listgroup` | Group | Display RACF group details | `--users`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
+| `listgroup` | Group | Display RACF group details | `--users`, `-O, --omvs`, `--csdata`, `--dfp`, `-t, --tme`, `--ovm`, `-a, --all-segments`, `--json`, `--all-json`, `--debug`, `--no-color` |
 | `searchgroups` | Group | Search RACF groups | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `comparegroups` | Group | Compare two RACF groups | `--users`, `--omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
-| `groupchart` | Group | Draw the group hierarchy as an org chart | `--levels`, `--width`, `--vertical`, `--omvs`, `--users`, `--json`, `--debug`, `--no-color` |
-| `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altdataset` | Dataset | Alter RACF dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `comparegroups` | Group | Compare two RACF groups | `--users`, `-O, --omvs`, `--csdata`, `--json`, `--all-json`, `--debug`, `--no-color` |
+| `groupchart` | Group | Draw the group hierarchy as an org chart | `--levels`, `--width`, `--vertical`, `-O, --omvs`, `--users`, `--json`, `--debug`, `--no-color` |
+| `adddataset` | Dataset | Create RACF dataset profile | `--generic`, `--traits`, `--installation-data`, `--dataset-model`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altdataset` | Dataset | Alter RACF dataset profile | `--traits`, `--installation-data`, `--dataset-model`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletedataset` | Dataset | Delete RACF dataset profile | `--generic`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listdataset` | Dataset | Display RACF dataset profile details | `--generic`, `--csdata`, `--access`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `listdataset` | Dataset | Display RACF dataset profile details | `--generic`, `--csdata`, `--dfp`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchdatasets` | Dataset | Search RACF dataset profiles | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `addresource` | Resource | Create RACF resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `altresource` | Resource | Alter RACF resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `addresource` | Resource | Create RACF resource profile | `--traits`, `--installation-data`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `altresource` | Resource | Alter RACF resource profile | `--traits`, `--installation-data`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deleteresource` | Resource | Delete RACF resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
-| `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--access`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `listresource` | Resource | Display RACF resource profile details | `--csdata`, `--cdtinfo`, `--cfdef`, `--dlfdata`, `--eim`, `--kerb`, `--icsf`, `--ictx`, `--idtparms`, `--jes`, `--mfpolicy`, `--proxy`, `--session`, `--sigver`, `--ssignon`, `--stdata`, `--svfmr`, `--tme`, `--access`, `-a, --all-segments`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `searchresource` | Resource | Search RACF resource profiles by class | `--filter`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `permitdataset` | Permit | Grant access to dataset profile | `--generic`, `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `permitdataset` | Permit | Grant access to dataset profile | `--generic`, `--volume` (max 8 chars), `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `permitresource` | Permit | Grant access to resource profile | `--traits`, `--json`, `--debug`, `--all-json`, `--no-color` |
-| `deletepermitdataset` | Permit | Revoke access to dataset profile | `--generic`, `--json`, `--debug`, `--all-json`, `--no-color` |
+| `deletepermitdataset` | Permit | Revoke access to dataset profile | `--generic`, `--volume` (max 8 chars), `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletepermitresource` | Permit | Revoke access to resource profile | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `addkeyring` | Keyring | Create a RACF keyring | `--json`, `--debug`, `--all-json`, `--no-color` |
 | `deletekeyring` | Keyring | Delete a RACF keyring | `--json`, `--debug`, `--all-json`, `--no-color` |
@@ -61,7 +60,9 @@ The following commands are currently implemented in `racshell/`.
 | `racfctl` | System | Display or alter RACF system options (SETROPTS) | `list`, `modify`, `refresh`, `--json`, `--debug`, `--all-json`, `--no-color` |
 | `rrsflist` | RRSF | Display RRSF configuration and nodes (read-only) | `--nodes`, `--settings`, `--json`, `--debug`, `--all-json`, `--no-color` |
 
-All commands accept `-n`, `--no-color`, or `--no-colour` to disable colored output.
+All commands accept `-n`, `--no-color`, or `--no-colour` to disable coloured output.
+All commands also provide `-h, --help` and `-v, --version`.
+RACF user IDs and group IDs must not exceed 8 characters.
 
 ## System Options
 
@@ -77,7 +78,7 @@ Usage:
 
 `racfctl refresh <class> [--generic] [options]`
 
-`list` displays system settings in grouped, colored sections. Class lists are hidden by default. `modify` requires at least one system option flag or positional `key=value` trait and performs an alter request. Flags and positional traits can be combined, but the same trait cannot be supplied in both forms. Positional values are parsed as booleans, integers, or strings; flags preserve the data types expected by SEAR.
+`list` displays system settings in grouped, coloured sections. Class lists are hidden by default. `modify` requires at least one system option flag or positional `key=value` trait and performs an alter request. Flags and positional traits can be combined, but the same trait cannot be supplied in both forms. Positional values are parsed as booleans, integers, or strings; flags preserve the data types expected by SEAR.
 
 List detail flags (`list` only, can be combined):
 
@@ -124,7 +125,7 @@ Quote space-separated class names when specifying multiple classes, for example 
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output the extracted profile or operation status as JSON
 - `-a, --all-json` output full raw SEAR JSON response; failed requests still return a nonzero exit status
@@ -164,7 +165,7 @@ Options:
 
 - `-N, --nodes` display full node details
 - `-s, --settings` display notification destinations and output settings
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output the selected configuration details as JSON
 - `-a, --all-json` output the unfiltered raw SEAR JSON response; failed requests still return a nonzero exit status
@@ -195,7 +196,27 @@ Usage:
 Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:name='John Doe' omvs:uid=24`
-- `-n, --no-color` disable colored output
+- `--name <name>` full name of the user (maximum 20 characters)
+- `--special` grant the user system SPECIAL authority
+- `--read-only-auditor` grant the user read only auditor
+- `--auditor` grant the user AUDITOR authority
+- `--operations` grant the user OPERATIONS authority
+- `--never-contain` prevent the user from being contained
+- `--restricted` restrict global access checking for the user
+- `-g, --default-group <group>` default RACF group for the user (maximum 8 characters)
+- `-o, --owner <userid>` owner of the user (maximum 8 characters)
+- `--omvs-uid <uid>` z/OS Unix user ID (UID) for the user
+- `--omvs-home-dir <directory>` z/OS Unix home directory for the user (maximum 32 characters)
+- `--shell <path>` z/OS Unix default shell for the user (maximum 32 characters)
+- `--installation-data <text>` installation data for the user (maximum 255 characters)
+- `--account-number <value>` TSO account number for the user
+- `--default-command <command>` default TSO command for the user
+- `--logon-procedure <procedure>` TSO logon procedure for the user (maximum 8 characters)
+- `--region-size <size>` default TSO region size (maximum 8 digits)
+- `--password <password>` initial password for the user
+- `--phrase <passphrase>` initial passphrase for the user (maximum 100 characters)
+- `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -211,7 +232,25 @@ Usage:
 Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:name='LEONARD CARCARAMO' base:special=true`
-- `-n, --no-color` disable colored output
+- `--name <name>` full name of the user (maximum 20 characters)
+- `-s, --special <true|false>` set the user SPECIAL attribute
+- `--read-only-auditor` grant the user READONLY authority
+- `--auditor` grant the user AUDITOR authority
+- `--operations` grant the user OPERATIONS authority
+- `--never-contain` prevent the user from being contained
+- `--restricted` restrict global access checking for the user
+- `-g, --default-group <group>` default RACF group for the user (maximum 8 characters)
+- `-o, --owner <userid>` owner of the user (maximum 8 characters)
+- `--omvs-uid <uid>` z/OS Unix user ID (UID) for the user
+- `--omvs-home-dir <directory>` z/OS Unix home directory for the user (maximum 32 characters)
+- `--shell <path>` z/OS Unix default shell for the user (maximum 32 characters)
+- `--installation-data <text>` installation data for the user (maximum 255 characters)
+- `--account-number <value>` TSO account number for the user
+- `--default-command <command>` default TSO command for the user
+- `--logon-procedure <procedure>` TSO logon procedure for the user (maximum 8 characters)
+- `--region-size <size>` default TSO region size (maximum 8 digits)
+- `-G, --omvs-auto-uid` automatically assign a z/OS Unix UID to the user
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -226,7 +265,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -245,12 +284,13 @@ Options:
 - `-t, --tso` list TSO segment
 - `-k, --kerberos` list Kerberos segment
 - `-c, --cics` list CICS segment
-- `-o, --omvs` list OMVS segment
+- `-O, --omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
-- `-n, --no-color` disable colored output
+- `-a, --all-segments` list all profile segments
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
-- `-a, --all-json` output full raw SEAR JSON response
+- `--all-json` output full raw SEAR JSON response
 
 ### searchusers
 
@@ -263,7 +303,7 @@ Usage:
 Options:
 
 - `-f, --filter` filter users by userid pattern (optional), e.g. `IBM`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -278,7 +318,14 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-g, --groups` compare connected groups
+- `-s, --security` compare security data
+- `-t, --tso` compare TSO segment
+- `-k, --kerberos` compare Kerberos segment
+- `-c, --cics` compare CICS segment
+- `-O, --omvs` compare OMVS segment
+- `-x, --csdata` compare CSDATA segment
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output differences as JSON
 - `-a, --all-json` output full raw SEAR JSON responses
@@ -293,7 +340,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -308,7 +355,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -323,7 +370,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -338,7 +385,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -353,7 +400,8 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- Passphrase must not exceed 100 characters
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -375,7 +423,13 @@ Usage:
 Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:owner=SYS1 base:superior_group=SYS1`
-- `-n, --no-color` disable colored output
+- `-s, --superior-group <group>` superior group for the new group
+- `-o, --owner <userid>` owner of the new group
+- `--dataset-model` mark the group as a dataset model profile
+- `--installation-data <text>` installation data for the new group (maximum 255 characters)
+- `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the new group
+- `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the new group
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -391,7 +445,13 @@ Usage:
 Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:owner=SYS1 omvs:gid=1234567`
-- `-n, --no-color` disable colored output
+- `-s, --superior-group <group>` superior group for the group
+- `-o, --owner <userid>` owner of the group
+- `--dataset-model` mark the group as a dataset model profile
+- `--installation-data <text>` installation data for the group (maximum 255 characters)
+- `-g, --omvs-gid <gid>` z/OS Unix group ID (GID) for the group
+- `-G, --omvs-auto-gid` automatically assign a z/OS Unix GID to the group
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -406,7 +466,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -422,12 +482,16 @@ Usage:
 Options:
 
 - `-u, --users` list connected users
-- `-o, --omvs` list OMVS segment
+- `-O, --omvs` list OMVS segment
 - `-x, --csdata` list CSDATA segment
-- `-n, --no-color` disable colored output
+- `--dfp` list DFP segment
+- `-t, --tme` list TME segment
+- `--ovm` list OVM segment
+- `-a, --all-segments` list all profile segments
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
-- `-a, --all-json` output full raw SEAR JSON response
+- `--all-json` output full raw SEAR JSON response
 
 ### searchgroups
 
@@ -440,7 +504,7 @@ Usage:
 Options:
 
 - `-f, --filter` filter groups by name pattern (optional), e.g. `SYS`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -456,9 +520,9 @@ Usage:
 Options:
 
 - `-u, --users` compare connected users
-- `-o, --omvs` compare OMVS segment
+- `-O, --omvs` compare OMVS segment
 - `-x, --csdata` compare CSDATA segment
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output differences as JSON
 - `-a, --all-json` output full raw SEAR JSON responses
@@ -476,9 +540,9 @@ Options:
 - `-l, --levels` maximum levels below the root (0 for unlimited)
 - `-w, --width` maximum chart width before switching to vertical layout (0 for terminal width)
 - `-v, --vertical` stack subgroups vertically
-- `-o, --omvs` show OMVS segment presence and GID for each group
+- `-O, --omvs` show OMVS segment presence and GID for each group
 - `-u, --users` show connected user count for each group, capped at `100+`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 
@@ -495,7 +559,9 @@ Usage:
 Options:
 
 - `-t, --traits` connection traits to set (repeatable), e.g. `base:special=true`
-- `-n, --no-color` disable colored output
+- `-o, --owner <userid>` set the owner of the group connection
+- `-s, --special` grant group-special authority to the user
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -510,7 +576,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -530,15 +596,17 @@ Usage:
 Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:universal_access=None base:owner=eswift`
+- `--installation-data <text>` installation data for the dataset profile (maximum 255 characters)
+- `--dataset-model` mark the dataset profile as a model profile
 - `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
 
 ### altdataset
 
-Create a RACF dataset profile.
+Alter a RACF dataset profile.
 
 Usage:
 
@@ -546,9 +614,10 @@ Usage:
 
 Options:
 
-- `-t, --traits` traits to set (repeatable), e.g. `base:universal_access=None base:owner=eswift`
-- `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
-- `-n, --no-color` disable colored output
+- `-t, --traits` traits to alter (repeatable), e.g. `base:universal_access=None base:owner=eswift`
+- `--installation-data <text>` installation data for the dataset profile (maximum 255 characters)
+- `--dataset-model` mark the dataset profile as a model profile
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -564,7 +633,7 @@ Usage:
 Options:
 
 - `-g, --generic` treat the dataset name as a generic profile
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -581,11 +650,14 @@ Options:
 
 - `-g, --generic` treat the dataset name as a generic profile
 - `-x, --csdata` list CSDATA segment
+- `--dfp` list DFP segment
+- `--tme` list TME segment
 - `-l, --access` list access control list
-- `-n, --no-color` disable colored output
+- `-a, --all-segments` list all profile segments
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
-- `-a, --all-json` output full raw SEAR JSON response
+- `--all-json` output full raw SEAR JSON response
 
 ### searchdatasets
 
@@ -598,7 +670,7 @@ Usage:
 Options:
 
 - `-f, --filter` filter dataset profiles by name pattern (optional), e.g. `LEONARD`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -618,7 +690,8 @@ Usage:
 Options:
 
 - `-t, --traits` traits to set (repeatable), e.g. `base:owner=SECADM base:universal_access=None`
-- `-n, --no-color` disable colored output
+- `--installation-data <text>` installation data for the resource profile (maximum 255 characters)
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -634,7 +707,8 @@ Usage:
 Options:
 
 - `-t, --traits` traits to alter (repeatable), e.g. `base:owner=SECADM base:universal_access=None`
-- `-n, --no-color` disable colored output
+- `--installation-data <text>` installation data for the resource profile (maximum 255 characters)
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -649,7 +723,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -665,11 +739,29 @@ Usage:
 Options:
 
 - `-x, --csdata` list CSDATA segment
+- `--cdtinfo` list CDTINFO segment
+- `--cfdef` list CFDEF segment
+- `--dlfdata` list DLFDATA segment
+- `--eim` list EIM segment
+- `--kerb` list KERB segment
+- `--icsf` list ICSF segment
+- `--ictx` list ICTX segment
+- `--idtparms` list IDTPARMS segment
+- `--jes` list JES segment
+- `--mfpolicy` list MFPOLICY segment
+- `--proxy` list PROXY segment
+- `--session` list SESSION segment
+- `--sigver` list SIGVER segment
+- `--ssignon` list SSIGNON segment
+- `--stdata` list STDATA segment
+- `--svfmr` list SVFMR segment
+- `--tme` list TME segment
 - `-l, --access` list access control list
-- `-n, --no-color` disable colored output
+- `-a, --all-segments` list all profile segments
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
-- `-a, --all-json` output full raw SEAR JSON response
+- `--all-json` output full raw SEAR JSON response
 
 ### searchresource
 
@@ -682,7 +774,7 @@ Usage:
 Options:
 
 - `-f, --filter` filter resource profiles by name pattern (optional), e.g. `IRR`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -702,9 +794,9 @@ Usage:
 Options:
 
 - `-g, --generic` treat the dataset name as a generic profile (e.g. `ESWIFT.TEST.**`)
-- `--volume` volume name for the dataset
+- `--volume <volume>` volume name for the dataset (maximum 8 characters)
 - `-t, --traits` permit traits (repeatable), e.g. `base:access=READ`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -720,7 +812,7 @@ Usage:
 Options:
 
 - `-t, --traits` permit traits (repeatable), e.g. `base:access=READ`
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -736,8 +828,8 @@ Usage:
 Options:
 
 - `-g, --generic` treat the dataset name as a generic profile
-- `--volume` volume name for the dataset
-- `-n, --no-color` disable colored output
+- `--volume <volume>` volume name for the dataset (maximum 8 characters)
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -752,7 +844,7 @@ Usage:
 
 Options:
 
-- `-n, --no-color` disable colored output
+- `-n, --no-color` disable coloured output
 - `-d, --debug` debug SEAR request and response
 - `-j, --json` output as JSON
 - `-a, --all-json` output full raw SEAR JSON response
@@ -796,7 +888,7 @@ To compile RACSHELL you will need the following software:
 - CMake from zOpen
 - zoslib from zOpen
 - OpenSSL 4.x.x or higher from zOpen
-- IBM Clangd compiler 2.1 or higher (C++17 is a hard pre-requisite)
+- IBM Clangd compiler 2.2 or higher (C++20 is a hard pre-requisite)
 
 First pull in the RACSHELL repository:
 

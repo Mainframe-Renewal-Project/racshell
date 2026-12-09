@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.24)
 
 project(racshell C CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -36,6 +36,12 @@ target_include_directories(
 
 # Link racshell with the sear library target defined in sear/CMakeLists.txt
 target_link_libraries(racshell PUBLIC sear)
+
+if(MSVC)
+    target_compile_options(racshell PUBLIC /W4)
+else()
+    target_compile_options(racshell PUBLIC -Wall -Wextra -Wpedantic)
+endif()
 
 # User commands
 add_executable(adduser "racshell/src/commands/user/adduser.cpp")

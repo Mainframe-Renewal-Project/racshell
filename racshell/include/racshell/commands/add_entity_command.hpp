@@ -15,6 +15,7 @@ namespace racshell
         const char *traits_help;
         const char *success_label;
         std::function<void(argparse::ArgumentParser &)> setup_extra_args = nullptr;
+        std::function<bool(const argparse::ArgumentParser &, std::string &)> validate_extra_args = nullptr;
         std::function<void(argparse::ArgumentParser &, nlohmann::json &)> apply_extra_args = nullptr;
     };
 
@@ -36,6 +37,7 @@ namespace racshell
             .success_label = spec.success_label,
             .max_name_length = 8,
             .setup_extra_args = spec.setup_extra_args,
+            .validate_extra_args = spec.validate_extra_args,
             .apply_extra_args = spec.apply_extra_args};
 
         return run_entity_command(argc, argv, entity_spec);

@@ -1,5 +1,7 @@
 #include "racshell/output_formatter.hpp"
 
+#include <algorithm>
+
 namespace
 {
 
@@ -120,8 +122,26 @@ std::string JsonFormatter::format(const GroupData &group)
         output["connected_users"] = users;
     }
 
-    add_if_present(output, group.omvs, "omvs");
     add_if_present(output, group.csdata, "csdata");
+
+    if (group.all_segments || !group.requested_segments.empty())
+    {
+        for (const auto &segment : group.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!group.all_segments &&
+                std::find(group.requested_segments.begin(), group.requested_segments.end(), segment.key()) == group.requested_segments.end())
+            {
+                continue;
+            }
+
+            output[segment.key()] = segment.value();
+        }
+    }
 
     return output.dump(2);
 }
@@ -137,6 +157,26 @@ std::string JsonFormatter::format(const DatasetData &dataset)
     output["access_count"] = dataset.access_count;
 
     add_if_present(output, dataset.csdata, "csdata");
+
+    if (dataset.all_segments || !dataset.requested_segments.empty())
+    {
+        for (const auto &segment : dataset.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!dataset.all_segments &&
+                std::find(dataset.requested_segments.begin(), dataset.requested_segments.end(), segment.key()) == dataset.requested_segments.end())
+            {
+                continue;
+            }
+
+            output[segment.key()] = segment.value();
+        }
+    }
+
     add_access_list_to_json(output, dataset.access_list);
 
     return output.dump(2);
@@ -152,6 +192,26 @@ std::string JsonFormatter::format(const ResourceData &resource)
     output["universal_access"] = resource.uacc;
 
     add_if_present(output, resource.csdata, "csdata");
+
+    if (resource.all_segments || !resource.requested_segments.empty())
+    {
+        for (const auto &segment : resource.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!resource.all_segments &&
+                std::find(resource.requested_segments.begin(), resource.requested_segments.end(), segment.key()) == resource.requested_segments.end())
+            {
+                continue;
+            }
+
+            output[segment.key()] = segment.value();
+        }
+    }
+
     add_access_list_to_json(output, resource.access_list);
 
     return output.dump(2);

@@ -19,6 +19,15 @@ int main(int argc, char *argv[])
 			program.add_argument("passphrase")
 				.help("new passphrase for the user");
 		},
+		.validate_extra_args = [](const argparse::ArgumentParser &program, std::string &error_message)
+		{
+			if (program.get<std::string>("passphrase").length() > 100)
+			{
+				error_message = "passphrase must not exceed 100 characters";
+				return false;
+			}
+			return true;
+		},
 		.apply_extra_args = [](argparse::ArgumentParser &program, nlohmann::json &request)
 		{
 			request["traits"]["base:passphrase"] = program.get<std::string>("passphrase");

@@ -268,7 +268,7 @@ int main(int argc, char *argv[])
     racshell::add_toggle_argument(program, "-t", "--tso", "compare TSO segment");
     racshell::add_toggle_argument(program, "-k", "--kerberos", "compare Kerberos segment");
     racshell::add_toggle_argument(program, "-c", "--cics", "compare CICS segment");
-    racshell::add_toggle_argument(program, "-o", "--omvs", "compare OMVS segment");
+    racshell::add_toggle_argument(program, "-O", "--omvs", "compare OMVS segment");
     racshell::add_toggle_argument(program, "-x", "--csdata", "compare CSDATA segment");
     racshell::add_no_color_argument(program);
     racshell::add_toggle_argument(program, "-d", "--debug", "debug sear request and response");

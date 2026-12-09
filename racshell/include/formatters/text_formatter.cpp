@@ -35,7 +35,9 @@ namespace
 
     void append_boolean(std::stringstream &ss, bool value)
     {
-        const char *text = value && racshell::color_output_enabled() ? u8"YES \u2713" : value ? "YES" : "NO";
+        const char *text = value && racshell::color_output_enabled()
+                       ? reinterpret_cast<const char *>(u8"YES \u2713")
+                       : value ? "YES" : "NO";
         racshell::print_colored_text(ss,
                                      value ? racshell::terminal_color::yes : racshell::terminal_color::no,
                                      text);
@@ -233,35 +235,6 @@ namespace
         }
     }
 
-    void print_user_list(std::stringstream &ss, const std::string &heading, const nlohmann::json &users)
-    {
-        append_label(ss, heading);
-        ss << "\n";
-        for (std::size_t index = 0; index < users.size(); ++index)
-        {
-            const auto &user = users[index];
-            ss << tree_branch(index + 1 == users.size());
-            append_styled_value(ss, user.value("userid", ""));
-            ss << " (";
-            append_styled_value(ss, user.value("authority", ""));
-            ss << ")\n";
-        }
-    }
-
-    void print_group_list(std::stringstream &ss, const std::string &heading, const nlohmann::json &groups)
-    {
-        append_label(ss, heading);
-        ss << "\n";
-        for (std::size_t index = 0; index < groups.size(); ++index)
-        {
-            const auto &group = groups[index];
-            ss << tree_branch(index + 1 == groups.size());
-            append_styled_value(ss, racshell::value_to_text(group));
-            ss << "\n";
-        }
-    }
-
-    
     void append_comparison_value(std::stringstream &ss,
                                  const std::string &left_groupid,
                                  const std::string &right_groupid,
@@ -546,13 +519,30 @@ std::string TextFormatter::format(const GroupData &group)
         }
     }
 
-    if (!group.omvs.is_null() && !group.omvs.empty())
-    {
-        append_segment_heading(ss, "OMVS");
-        append_tree_json(ss, group.omvs);
-    }
-
     append_csdata(ss, group.csdata);
+
+    if (group.all_segments || !group.requested_segments.empty())
+    {
+        for (const auto &segment : group.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!group.all_segments &&
+                std::find(group.requested_segments.begin(), group.requested_segments.end(), segment.key()) == group.requested_segments.end())
+            {
+                continue;
+            }
+
+            std::string heading = segment.key();
+            std::transform(heading.begin(), heading.end(), heading.begin(), [](unsigned char character)
+                           { return static_cast<char>(std::toupper(character)); });
+            append_segment_heading(ss, heading);
+            append_tree_json(ss, segment.value());
+        }
+    }
 
     return ss.str();
 }
@@ -573,6 +563,29 @@ std::string TextFormatter::format(const DatasetData &dataset)
     }
 
     append_csdata(ss, dataset.csdata);
+
+    if (dataset.all_segments || !dataset.requested_segments.empty())
+    {
+        for (const auto &segment : dataset.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!dataset.all_segments &&
+                std::find(dataset.requested_segments.begin(), dataset.requested_segments.end(), segment.key()) == dataset.requested_segments.end())
+            {
+                continue;
+            }
+
+            std::string heading = segment.key();
+            std::transform(heading.begin(), heading.end(), heading.begin(), [](unsigned char character)
+                           { return static_cast<char>(std::toupper(character)); });
+            append_segment_heading(ss, heading);
+            append_tree_json(ss, segment.value());
+        }
+    }
 
     append_access_list(ss, dataset.access_list);
 
@@ -595,6 +608,29 @@ std::string TextFormatter::format(const ResourceData &resource)
     }
 
     append_csdata(ss, resource.csdata);
+
+    if (resource.all_segments || !resource.requested_segments.empty())
+    {
+        for (const auto &segment : resource.profile.items())
+        {
+            if (segment.key() == "base" || segment.key() == "csdata" ||
+                segment.value().is_null() || segment.value().empty())
+            {
+                continue;
+            }
+            if (!resource.all_segments &&
+                std::find(resource.requested_segments.begin(), resource.requested_segments.end(), segment.key()) == resource.requested_segments.end())
+            {
+                continue;
+            }
+
+            std::string heading = segment.key();
+            std::transform(heading.begin(), heading.end(), heading.begin(), [](unsigned char character)
+                           { return static_cast<char>(std::toupper(character)); });
+            append_segment_heading(ss, heading);
+            append_tree_json(ss, segment.value());
+        }
+    }
 
     append_access_list(ss, resource.access_list);
 

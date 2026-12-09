@@ -26,6 +26,7 @@ namespace racshell
             .entity_help = spec.entity_help,
             .entity_validation_error = spec.entity_validation_error,
             .supports_traits = false,
+            .traits_help = nullptr,
             .success_label = spec.success_label,
             .max_name_length = 8};
 

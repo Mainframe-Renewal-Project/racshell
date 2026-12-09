@@ -45,6 +45,11 @@ inline int run_dataset_command(
         program.add_argument("-t", "--traits")
             .help(spec.traits_help)
             .nargs(argparse::nargs_pattern::any);
+        program.add_argument("--installation-data")
+            .help("installation data for the dataset profile");
+        program.add_argument("--dataset-model")
+            .help("mark the dataset profile as a model profile")
+            .flag();
     }
 
     if (spec.allow_generic)
@@ -99,6 +104,18 @@ inline int run_dataset_command(
         nlohmann::json traits;
 
         if (!parse_traits(program.get<std::vector<std::string>>("traits"), traits))
+        {
+            return 1;
+        }
+        if (auto installation_data = program.present<std::string>("installation-data"))
+        {
+            traits["base:installation_data"] = *installation_data;
+        }
+        if (program.get<bool>("dataset-model"))
+        {
+            traits["base:dataset_model_profile"] = true;
+        }
+        if (!validate_installation_data(traits))
         {
             return 1;
         }
