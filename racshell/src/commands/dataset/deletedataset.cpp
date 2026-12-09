@@ -9,6 +9,7 @@ int main(int argc, char *argv[])
         .success_label = "Dataset profile",
         .dataset_help =
             "dataset profile name to delete, e.g. LEONARD.LIB.HLASM",
+        .traits_help = nullptr,
         .allow_generic = true
     };
 

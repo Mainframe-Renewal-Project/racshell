@@ -37,6 +37,8 @@ namespace racshell
             program.add_argument("-t", "--traits")
                 .help("traits to set or alter, e.g. base:owner=SECADM base:universal_access=None")
                 .nargs(argparse::nargs_pattern::any);
+            program.add_argument("--installation-data")
+                .help("installation data for the resource profile");
         }
 
         add_no_color_argument(program);
@@ -82,6 +84,14 @@ namespace racshell
         if (spec.allow_traits)
         {
             if (!parse_traits(program.get<std::vector<std::string>>("traits"), traits))
+            {
+                return 1;
+            }
+            if (auto installation_data = program.present<std::string>("installation-data"))
+            {
+                traits["base:installation_data"] = *installation_data;
+            }
+            if (!validate_installation_data(traits))
             {
                 return 1;
             }
